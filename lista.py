@@ -31,8 +31,15 @@ def repo_in(body):
 
 
 def last_commit(repo):
+    """O commit da última release. Sem releases, o do ramo principal."""
     try:
-        ref = gh("api", f"repos/{repo}/commits/HEAD", "--jq", ".sha").strip()
+        tag = gh("api", f"repos/{repo}/releases/latest", "--jq", ".tag_name").strip()
+    except subprocess.CalledProcessError:
+        tag = ""
+    if tag and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", tag):
+        raise TemplateError("O nome da última release não serve. Usa só o número, por exemplo `v1.2.0`.")
+    try:
+        ref = gh("api", f"repos/{repo}/commits/{'refs/tags/' + tag if tag else 'HEAD'}", "--jq", ".sha").strip()
     except subprocess.CalledProcessError:
         raise TemplateError(f"Não encontrei `{repo}`. O repositório existe, é público e já tem ficheiros?") from None
     if not re.fullmatch(r"[0-9a-f]{40}", ref):

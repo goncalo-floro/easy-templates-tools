@@ -40,6 +40,7 @@ class ListTest(unittest.TestCase):
         os.chdir(temp.name)
         self.write({})
         self.comments, self.closed, self.ref, self.zip = [], False, OLD, package()
+        self.tag = None
 
     def write(self, data):
         with open("tools.json", "w", encoding="utf-8") as file:
@@ -50,7 +51,12 @@ class ListTest(unittest.TestCase):
             return json.load(file)
 
     def gh(self, *args, text=None):
-        if "commits/HEAD" in args[1]:
+        if "releases/latest" in args[1]:
+            if not self.tag:
+                raise subprocess.CalledProcessError(1, "gh")
+            return self.tag + "\n"
+        if "/commits/" in args[1]:
+            self.assertTrue(args[1].endswith("/commits/" + (f"refs/tags/{self.tag}" if self.tag else "HEAD")))
             return self.ref + "\n"
         if "PATCH" in args:
             self.closed = True

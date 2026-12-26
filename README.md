@@ -13,7 +13,7 @@ easytp install platformer   # instala uma
 2. **Põe-na num repositório público** do GitHub.
 3. **[Faz o pedido](https://github.com/goncalo-floro/easy-templates-tools/issues/new?template=ferramenta.yml).** É verificada sozinha em um ou dois minutos, e depois alguém a vê e aceita.
 
-**Fizeste uma versão nova?** Faz outro pedido igual. Até ser aceite, as pessoas continuam a instalar a anterior.
+**Fizeste uma versão nova?** Publica uma release e faz outro pedido igual. Conta sempre a última release, ou o ramo principal se não houver nenhuma. Até ser aceite, as pessoas continuam a instalar a anterior.
 
 ## O que é preciso para ser aceite
 
