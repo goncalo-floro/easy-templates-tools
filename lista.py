@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 from easy_templates import tools
@@ -30,12 +31,16 @@ def repo_in(body):
     return found[1]
 
 
+def last_release(repo):
+    try:
+        return gh("api", f"repos/{repo}/releases/latest", "--jq", ".tag_name").strip()
+    except subprocess.CalledProcessError:
+        return ""
+
+
 def last_commit(repo):
     """O commit da última release. Sem releases, o do ramo principal."""
-    try:
-        tag = gh("api", f"repos/{repo}/releases/latest", "--jq", ".tag_name").strip()
-    except subprocess.CalledProcessError:
-        tag = ""
+    tag = last_release(repo)
     if tag and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", tag):
         raise TemplateError("O nome da última release não serve. Usa só o número, por exemplo `v1.2.0`.")
     try:
@@ -91,6 +96,10 @@ def verify(body, approved):
             f"Quem gere a lista vê o código e responde `/aprovar`. Se mudares alguma coisa entretanto, avisa aqui.\n\n<!-- verificada {repo} {ref} -->")
 
 
+def entry(repo, ref, tool, raw):
+    return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", "")}
+
+
 def approve(comments, approved):
     """Aceita exatamente a versão que foi verificada, e não a que lá estiver agora."""
     marks = [m for c in comments if c["user"]["login"] == BOT for m in MARK.findall(c["body"])]
@@ -98,7 +107,7 @@ def approve(comments, approved):
         raise TemplateError("Este pedido ainda não passou na verificação. Escreve `/verificar`.")
     repo, ref = marks[-1]
     tool, raw, _ = check(repo, ref, approved)
-    approved[tool["id"]] = {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", "")}
+    approved[tool["id"]] = entry(repo, ref, tool, raw)
     return tool["id"], f"Aceite. Já aparece na app e em `easytp tools`, e instala-se com:\n\n```bash\neasytp install {tool['id']}\n```"
 
 
@@ -111,6 +120,34 @@ def save(approved, message):
     subprocess.run(["git", "commit", "-qm", message, "--", LIST], check=True)
     subprocess.run(["git", "pull", "-q", "--rebase"], check=True)  # pode ter havido outra aprovação ao mesmo tempo
     subprocess.run(["git", "push", "-q"], check=True)
+
+
+def own(owner):
+    """As ferramentas do dono da lista, que já lá estão, avançam sozinhas para a última release. As das outras pessoas nunca."""
+    with open(LIST, encoding="utf-8") as file:
+        approved = json.load(file)
+    changed, failed = [], False
+    for tool_id, old in list(approved.items()):
+        repo = old["repo"]
+        if repo.split("/")[0].lower() != owner.lower() or not last_release(repo):
+            continue
+        try:
+            ref = last_commit(repo)
+            if ref == old["ref"]:
+                continue
+            tool, raw, _ = check(repo, ref, approved)
+            if tool["id"] != tool_id:
+                raise TemplateError(f"O `id` mudou para `{tool['id']}`.")
+            if tools.newer(tool["version"], old["version"]):
+                approved[tool_id] = entry(repo, ref, tool, raw)
+                changed.append(f"{tool_id} {tool['version']}")
+        except TemplateError as error:  # uma estragada não impede as outras, e fica a versão que estava
+            print(f"{tool_id}: {error}")
+            failed = True
+    if changed:
+        save(approved, "Atualiza " + ", ".join(changed))
+    print("\n".join(changed) or "Nada de novo.")
+    return failed
 
 
 def main(event):
@@ -148,5 +185,7 @@ def main(event):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["proprias"]:
+        sys.exit(own(os.environ["GITHUB_REPOSITORY_OWNER"]))
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
         main(json.load(event_file))

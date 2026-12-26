@@ -108,6 +108,25 @@ class ListTest(unittest.TestCase):
         self.assertIn("ainda não passou", self.run_event("/aprovar"))
         self.assertEqual(self.approved(), {})
 
+    def test_own_tools_follow_their_releases(self):
+        def run(owner="Ana"):
+            with mock.patch.object(lista, "gh", self.gh), mock.patch.object(tools, "download", side_effect=self.download), mock.patch.object(subprocess, "run") as done:
+                failed = lista.own(owner)
+            return failed, self.approved()["rpg"]["ref"], done.called
+        self.write({"rpg": {"repo": "ana/easytp-rpg", "ref": OLD, "version": "0.1.0", "name": "RPG"}})
+        self.ref, self.zip = NEW, package({"version": "0.10.0"})
+        self.assertEqual(run(), (False, OLD, False))  # sem release, os commits não contam
+        self.tag = "v0.10.0"
+        self.assertEqual(run("rui"), (False, OLD, False))  # de outra pessoa: precisa de /aprovar
+        for bad in (package({"version": "0.10.0", "id": "outra"}), package({"version": "0.10.0"}, **{"x.exe": "x"}), b"x"):
+            self.zip = bad
+            self.assertEqual(run(), (True, OLD, False))
+        self.zip = package({"version": "0.0.9"})
+        self.assertEqual(run(), (False, OLD, False))  # nunca anda para trás
+        self.zip = package({"version": "0.10.0"})
+        self.assertEqual(run(), (False, NEW, True))
+        self.assertEqual(run(), (False, NEW, False))
+
     def test_problems_are_explained(self):
         cases = [(package({"id": "list"}), "já é um comando"), (package({"id": "my-tool"}), "id` do modelo"), (package(**{"assets/x.exe": "x"}), "não é aceite"),
                  (package({"bases": {}}), "bases"), (b"x", "estragado")]

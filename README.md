@@ -32,9 +32,11 @@ Responde ao pedido com:
 | `/verificar` | Verifica outra vez, se a pessoa mudou alguma coisa |
 | `/remover nome` | Tira uma ferramenta da lista |
 
+As ferramentas do dono desta lista só precisam de `/aprovar` da primeira vez. Depois, cada release nova entra sozinha, em menos de uma hora, ou logo se carregares em **Run workflow** em [Próprias](https://github.com/goncalo-floro/easy-templates-tools/actions/workflows/proprias.yml).
+
 Só o dono deste repositório pode dar estas ordens. **Vê o código antes de aprovar:** a verificação confirma que a ferramenta funciona, não que é de confiança.
 
-O `tools.json` guarda o commit exato de cada ferramenta. Se o autor mudar o repositório depois, ninguém recebe a mudança sem uma aprovação nova.
+O `tools.json` guarda o commit exato de cada ferramenta. Se o autor mudar o repositório depois, ninguém recebe a mudança sem uma aprovação nova, a não ser que o autor seja o dono da lista.
 
 Testes: `python -m unittest discover testes`, com o Easy Templates instalado.
 
