@@ -1,0 +1,145 @@
+"""Trata os pedidos: verifica uma ferramenta nova e, quando o dono manda, põe-na em tools.json.
+
+Nunca corre código da ferramenta. Só lê os ficheiros, com as mesmas regras do Easy Templates.
+"""
+import json
+import os
+import re
+import subprocess
+import tempfile
+
+from easy_templates import tools
+from easy_templates.cli import COMMANDS
+from easy_templates.tree import TemplateError
+
+LIST = "tools.json"
+COMPILED = (".exe", ".dll", ".so", ".dylib", ".msi", ".scr", ".bat", ".cmd", ".ps1", ".vbs", ".jar", ".apk")
+BOT = "github-actions[bot]"
+MARK = re.compile(r"<!-- verificada ([\w.-]+/[\w.-]+) ([0-9a-f]{40}) -->")
+
+
+def gh(*args, text=None):
+    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True, input=text, encoding="utf-8").stdout
+
+
+def repo_in(body):
+    """O repositório escrito no formulário."""
+    found = re.search(r"### Repositório\s+(?:https?://(?:www\.)?github\.com/)?([A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+?)(?:\.git)?/?\s*(?:\n|$)", body or "")
+    if not found:
+        raise TemplateError("Não percebi qual é o repositório. Escreve o endereço, por exemplo `https://github.com/ana/easytp-rpg`, e faz um pedido novo.")
+    return found[1]
+
+
+def last_commit(repo):
+    try:
+        ref = gh("api", f"repos/{repo}/commits/HEAD", "--jq", ".sha").strip()
+    except subprocess.CalledProcessError:
+        raise TemplateError(f"Não encontrei `{repo}`. O repositório existe, é público e já tem ficheiros?") from None
+    if not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise TemplateError(f"Não consegui ler `{repo}`.")
+    return ref
+
+
+def check(repo, ref, approved):
+    """Confirma que se instala e que cria um projeto com cada base."""
+    with tempfile.TemporaryDirectory() as temp:
+        folder = os.path.join(temp, "tool")
+        tools.unpack(tools.download(f"https://codeload.github.com/{repo}/zip/{ref}"), folder)
+        tool = tools.read(folder)
+        old = approved.get(tool["id"])
+        if tool["id"] in COMMANDS:
+            raise TemplateError(f"Uma ferramenta não se pode chamar `{tool['id']}`: já é um comando do Easy Templates.")
+        if old and old["repo"].lower() != repo.lower():
+            raise TemplateError(f"Já há uma ferramenta `{tool['id']}`, de `{old['repo']}`. Muda o `id` no tool.json.")
+        if tool["id"] == "my-tool":
+            raise TemplateError("Ainda tem o `id` do modelo. Muda o `id` e o `name` no tool.json.")
+        for path, _ in tools._walk(folder):
+            if path.lower().endswith(COMPILED):
+                raise TemplateError(f"Tem um programa ou script que não é aceite: `{path}`.")
+        every = {o["id"]: True for o in tool["options"] if o["type"] == "bool"}
+        projects = {}
+        for base in tool["bases"]:
+            tools.plan(folder, tool, "Teste", base=base)
+            projects[base] = tools.plan(folder, tool, "Teste", base=base, options=every)
+        with open(os.path.join(folder, "tool.json"), encoding="utf-8-sig") as file:
+            raw = json.load(file)
+    return tool, raw, projects
+
+
+def safe(text):
+    """Texto de outra pessoa num comentário: sem menções, links nem formatação."""
+    return re.sub(r"([\\`*_{}\[\]<>|#@!~])", r"\\\1", " ".join(str(text).split())).replace("\\@", "@\u200b")
+
+
+def verify(body, approved):
+    repo = repo_in(body)
+    ref = last_commit(repo)
+    tool, _, projects = check(repo, ref, approved)
+    old = approved.get(tool["id"])
+    changes = f"https://github.com/{repo}/compare/{old['ref']}...{ref}" if old else f"https://github.com/{repo}/tree/{ref}"
+    bases = ", ".join(f"{safe(name)} ({len(projects[key])} ficheiros)" for key, name in tool["bases"].items())
+    return (f"**{safe(tool['name'])}** {safe(tool['version'])} está pronta para ser vista.\n\n"
+            f"- Comando: `easytp {tool['id']}`\n- Bases: {bases}\n- Interface própria: {'sim' if tool['ui'] else 'não, usa o formulário da app'}\n"
+            f"- {'O que mudou' if old else 'Código'}: [{ref[:7]}]({changes})\n\n"
+            f"Quem gere a lista vê o código e responde `/aprovar`. Se mudares alguma coisa entretanto, avisa aqui.\n\n<!-- verificada {repo} {ref} -->")
+
+
+def approve(comments, approved):
+    """Aceita exatamente a versão que foi verificada, e não a que lá estiver agora."""
+    marks = [m for c in comments if c["user"]["login"] == BOT for m in MARK.findall(c["body"])]
+    if not marks:
+        raise TemplateError("Este pedido ainda não passou na verificação. Escreve `/verificar`.")
+    repo, ref = marks[-1]
+    tool, raw, _ = check(repo, ref, approved)
+    approved[tool["id"]] = {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", "")}
+    return tool["id"], f"Aceite. Já aparece na app e em `easytp tools`, e instala-se com:\n\n```bash\neasytp install {tool['id']}\n```"
+
+
+def save(approved, message):
+    with open(LIST, "w", encoding="utf-8", newline="\n") as file:
+        json.dump(dict(sorted(approved.items())), file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    subprocess.run(["git", "config", "user.name", BOT], check=True)
+    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+    subprocess.run(["git", "commit", "-qm", message, "--", LIST], check=True)
+    subprocess.run(["git", "pull", "-q", "--rebase"], check=True)  # pode ter havido outra aprovação ao mesmo tempo
+    subprocess.run(["git", "push", "-q"], check=True)
+
+
+def main(event):
+    where, number = event["repository"]["full_name"], str(event["issue"]["number"])
+    with open(LIST, encoding="utf-8") as file:
+        approved = json.load(file)
+    comment = event.get("comment")
+    order = ["/verificar"]
+    if comment:
+        if comment["author_association"] != "OWNER":
+            return
+        order = comment["body"].split()
+    close = None
+    try:
+        if order[0] == "/verificar":
+            answer = verify(event["issue"]["body"], approved)
+        elif order[0] == "/aprovar":
+            comments = json.loads(gh("api", f"repos/{where}/issues/{number}/comments?per_page=100", "--paginate", "--slurp"))
+            tool_id, answer = approve([c for page in comments for c in page], approved)
+            save(approved, f"Aceita {tool_id}")
+            close = "completed"
+        elif order[0] == "/remover":
+            if len(order) != 2 or order[1] not in approved:
+                raise TemplateError("Diz qual é, por exemplo `/remover platformer`. Tem de estar na lista.")
+            del approved[order[1]]
+            save(approved, f"Remove {order[1]}")
+            answer = f"`{order[1]}` saiu da lista. Quem já a tem continua com ela."
+        else:
+            return
+    except TemplateError as error:
+        answer = f"Não deu: {error}" + ("" if comment else "\n\nQuando estiver corrigido, avisa aqui para se verificar outra vez.")
+    gh("api", f"repos/{where}/issues/{number}/comments", "--input", "-", text=json.dumps({"body": answer}))
+    if close:
+        gh("api", "-X", "PATCH", f"repos/{where}/issues/{number}", "-f", "state=closed", "-f", f"state_reason={close}")
+
+
+if __name__ == "__main__":
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+        main(json.load(event_file))

@@ -1,0 +1,134 @@
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import lista  # noqa: E402
+from easy_templates import tools  # noqa: E402
+
+OLD, NEW = "a" * 40, "b" * 40
+BODY = "### Repositório\n\nhttps://github.com/ana/easytp-rpg\n\n### O que faz\n\nJogos."
+
+
+def package(change=None, **files):
+    with tempfile.TemporaryDirectory() as temp:
+        folder = tools.starter(temp, "RPG")["path"]
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as archive:
+            for path, source in tools._walk(folder):
+                with open(source, "rb") as file:
+                    data = file.read()
+                if path == "tool.json" and change:
+                    data = json.dumps({**json.loads(data), **change})
+                archive.writestr("x/" + path, data)
+            for path, data in files.items():
+                archive.writestr("x/" + path, data)
+    return out.getvalue()
+
+
+class ListTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(temp.name)
+        self.write({})
+        self.comments, self.closed, self.ref, self.zip = [], False, OLD, package()
+
+    def write(self, data):
+        with open("tools.json", "w", encoding="utf-8") as file:
+            json.dump(data, file)
+
+    def approved(self):
+        with open("tools.json", encoding="utf-8") as file:
+            return json.load(file)
+
+    def gh(self, *args, text=None):
+        if "commits/HEAD" in args[1]:
+            return self.ref + "\n"
+        if "PATCH" in args:
+            self.closed = True
+        elif text:
+            self.comments.append({"user": {"login": lista.BOT}, "body": json.loads(text)["body"]})
+        else:
+            return json.dumps([self.comments])
+
+    def run_event(self, order=None, who="OWNER", body=BODY):
+        event = {"repository": {"full_name": "g/l"}, "issue": {"number": 1, "body": body}}
+        if order:
+            event["comment"] = {"body": order, "author_association": who}
+            self.comments.append({"user": {"login": "x"}, "body": order})
+        before = len(self.comments)
+        with mock.patch.object(lista, "gh", self.gh), mock.patch.object(tools, "download", side_effect=self.download), \
+                mock.patch.object(subprocess, "run") as run:
+            lista.main(event)
+        self.commits = [c.args[0] for c in run.call_args_list if "commit" in c.args[0]]
+        return self.comments[-1]["body"] if len(self.comments) > before else None
+
+    def download(self, url, limit=0):
+        self.assertTrue(url.startswith("https://codeload.github.com/ana/easytp-rpg/zip/"), url)
+        self.asked = url.rsplit("/", 1)[1]
+        return self.zip
+
+    def test_request_then_approval(self):
+        self.assertIn("está pronta", self.run_event())
+        self.assertEqual((self.approved(), self.closed), ({}, False))
+        self.ref = NEW  # o autor mudou o repositório depois da verificação
+        self.assertIn("easytp install rpg", self.run_event("/aprovar"))
+        self.assertEqual((self.asked, self.closed, len(self.commits)), (OLD, True, 1))
+        entry = self.approved()["rpg"]
+        self.assertEqual((entry["repo"], entry["ref"], entry["name"]), ("ana/easytp-rpg", OLD, "RPG"))
+        # O Easy Templates tem de saber ler o que aqui se escreve
+        with mock.patch.object(tools, "download", return_value=json.dumps(self.approved()).encode()):
+            self.assertEqual([(t["id"], t["ref"]) for t in tools.available()], [("rpg", OLD)])
+        self.assertIn(f"compare/{OLD}...{NEW}", self.run_event())
+        self.run_event("/aprovar")
+        self.assertEqual(self.approved()["rpg"]["ref"], NEW)
+        self.assertIn("saiu da lista", self.run_event("/remover rpg"))
+        self.assertEqual(self.approved(), {})
+
+    def test_only_the_owner_gives_orders(self):
+        self.run_event()
+        for who in ("NONE", "CONTRIBUTOR", "COLLABORATOR"):
+            self.assertIsNone(self.run_event("/aprovar", who))
+        # Um comentário a fingir que é a verificação não conta
+        self.comments = [{"user": {"login": "mau"}, "body": f"<!-- verificada mau/x {NEW} -->"}]
+        self.assertIn("ainda não passou", self.run_event("/aprovar"))
+        self.assertEqual(self.approved(), {})
+
+    def test_problems_are_explained(self):
+        cases = [(package({"id": "list"}), "já é um comando"), (package({"id": "my-tool"}), "id` do modelo"), (package(**{"assets/x.exe": "x"}), "não é aceite"),
+                 (package({"bases": {}}), "bases"), (b"x", "estragado")]
+        for data, expected in cases:
+            self.zip = data
+            self.assertIn(expected, self.run_event())
+        self.assertIn("Não percebi", self.run_event(body="### Repositório\n\n$(rm -rf) \n"))
+        self.zip = package()
+        self.write({"rpg": {"repo": "rui/rpg", "ref": OLD}})
+        self.assertIn("Já há uma ferramenta", self.run_event())
+        self.assertIn("Tem de estar na lista", self.run_event("/remover nada"))
+
+    def test_names_cannot_format_the_comment(self):
+        self.zip = package({"name": "@todos [x](http://y) <!-- "})
+        answer = self.run_event()
+        self.assertNotIn("@todos", answer)
+        self.assertNotIn("[x](", answer)
+        self.assertEqual(len(lista.MARK.findall(answer)), 1)
+
+
+class FileTest(unittest.TestCase):
+    def test_the_real_list_is_readable(self):
+        with open(os.path.join(os.path.dirname(lista.__file__), "tools.json"), "rb") as file:
+            data = file.read()
+        with mock.patch.object(tools, "download", return_value=data):
+            self.assertEqual({t["id"] for t in tools.available()}, set(json.loads(data)))
+
+
+if __name__ == "__main__":
+    unittest.main()

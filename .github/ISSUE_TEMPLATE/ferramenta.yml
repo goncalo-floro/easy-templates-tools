@@ -1,0 +1,24 @@
+name: Juntar ou atualizar uma ferramenta
+description: É verificada sozinha em um ou dois minutos.
+title: "Ferramenta: "
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repositório
+      description: O endereço da ferramenta no GitHub. Tem de ser público.
+      placeholder: https://github.com/utilizador/easytp-nome
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: O que faz
+      description: Duas ou três frases. Podes juntar imagens.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Confirma
+      options:
+        - label: Posso partilhar tudo o que está na ferramenta, incluindo as imagens e os sons.
+          required: true
