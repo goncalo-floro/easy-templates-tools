@@ -7,6 +7,15 @@ easytp tools                # mostra as que há
 easytp install platformer   # instala uma
 ```
 
+## No Claude
+
+Cada ferramenta que se possa usar por comandos é também um plugin do Claude. Vês a descrição de cada uma e juntas só as que quiseres:
+
+- **Na app do Claude:** em **Plugins**, escolhe **Add > Add marketplace**, escreve `goncalo-floro/easy-templates-tools`, e junta as que te servirem.
+- **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`.
+
+A seguir pede o que queres por palavras tuas. O Claude só descarrega uma ferramenta quando precisa dela.
+
 ## Pôr aqui a tua
 
 1. **Faz a ferramenta.** Começa pelo [modelo](https://github.com/goncalo-floro/easytp-tool-template), ou por `easytp new-tool "Nome"`.
@@ -18,6 +27,7 @@ easytp install platformer   # instala uma
 ## O que é preciso para ser aceite
 
 - Criar um projeto que abre e funciona.
+- Para ser também um plugin do Claude, ter um comando em Node, no `bin` do `package.json`, com `help`, `check` e `new`. É opcional.
 - Imagens, sons e letras que possas partilhar.
 - Não ter programas já compilados, como `.exe` ou `.dll`.
 
@@ -34,6 +44,8 @@ Responde ao pedido com:
 | `/remover nome` | Tira uma ferramenta da lista |
 
 As ferramentas do dono desta lista só precisam de `/aprovar` da primeira vez. Depois, cada release nova entra sozinha, em menos de uma hora, ou logo se carregares em **Run workflow** em [Próprias](https://github.com/goncalo-floro/easy-templates-tools/actions/workflows/proprias.yml).
+
+Os plugins do Claude escrevem-se sozinhos a partir da lista (`plugins.py` e `modelo/`). Não mudes `plugins/` à mão.
 
 Só o dono deste repositório pode dar estas ordens. **Vê o código antes de aprovar:** a verificação confirma que a ferramenta funciona, não que é de confiança.
 

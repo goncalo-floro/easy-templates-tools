@@ -1,0 +1,19 @@
+{
+  "name": "easy-templates",
+  "description": "Tools that start whole projects from one short file. Add only the ones you want.",
+  "owner": {
+    "name": "Gonçalo Floro"
+  },
+  "plugins": [
+    {
+      "name": "easytp-platformer",
+      "source": "./plugins/easytp-platformer",
+      "description": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
+    },
+    {
+      "name": "easytp-sites",
+      "source": "./plugins/easytp-sites",
+      "description": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
+    }
+  ]
+}

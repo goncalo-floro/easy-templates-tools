@@ -114,6 +114,24 @@ class ListTest(unittest.TestCase):
         for wrong in ("ana", "a b", "../x"):
             self.assertIn("Não deu", self.run_event(f"/aprovar {wrong}", body="", where="ana/lista"))
 
+    def test_each_tool_with_a_command_gets_a_plugin(self):
+        self.run_event()
+        self.run_event("/aprovar")
+        listed = lambda: json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))["plugins"]  # noqa: E731
+        self.assertEqual((listed(), self.approved()["rpg"]["command"], os.path.exists("plugins")), ([], False, False))  # só com o rato
+        bad = 'Um "RPG": <b>x</b>\n---\nname: outro'
+        self.zip = package({"description": bad}, **{"package.json": '{"bin": {"rpg": "rpg.mjs"}}'})
+        self.assertIn("sim, com essa descrição", self.run_event("/verificar"))
+        self.run_event("/aprovar")
+        self.assertEqual([p["name"] for p in listed()], ["easytp-rpg"])
+        with open("plugins/easytp-rpg/skills/rpg/SKILL.md", encoding="utf-8") as file:
+            head = file.read().split("\n---\n")[0].splitlines()
+        self.assertEqual((len(head), head[1]), (3, "name: rpg"))  # a descrição não consegue juntar linhas ao princípio
+        self.assertTrue(json.loads(head[2].split(": ", 1)[1]).endswith('Um "RPG": <b>x</b> --- name: outro'))
+        self.assertTrue(os.path.getsize("plugins/easytp-rpg/scripts/easytp.mjs"))
+        self.run_event("/remover rpg")
+        self.assertEqual((listed(), os.path.exists("plugins")), ([], False))
+
     def test_only_the_owner_gives_orders(self):
         self.run_event()
         for who in ("NONE", "CONTRIBUTOR", "COLLABORATOR"):

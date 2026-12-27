@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+import plugins
 from easy_templates import tools
 from easy_templates.cli import COMMANDS
 from easy_templates.tree import TemplateError
@@ -52,6 +53,15 @@ def last_commit(repo):
     return ref
 
 
+def has_command(folder):
+    """Se se pode usar sem o rato: um programa em Node, no "bin" do package.json. Só essas dão um plugin do Claude."""
+    try:
+        with open(os.path.join(folder, "package.json"), encoding="utf-8-sig") as file:
+            return bool(next(iter(json.load(file)["bin"].values())))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, StopIteration):
+        return False
+
+
 def check(repo, ref, approved):
     """Confirma que se instala e que cria um projeto com cada base."""
     with tempfile.TemporaryDirectory() as temp:
@@ -75,6 +85,7 @@ def check(repo, ref, approved):
             projects[base] = tools.plan(folder, tool, "Teste", base=base, options=every)
         with open(os.path.join(folder, "tool.json"), encoding="utf-8-sig") as file:
             raw = json.load(file)
+        raw["command"] = has_command(folder)
     return tool, raw, projects
 
 
@@ -86,18 +97,19 @@ def safe(text):
 def verify(body, approved):
     repo = repo_in(body)
     ref = last_commit(repo)
-    tool, _, projects = check(repo, ref, approved)
+    tool, raw, projects = check(repo, ref, approved)
     old = approved.get(tool["id"])
     changes = f"https://github.com/{repo}/compare/{old['ref']}...{ref}" if old else f"https://github.com/{repo}/tree/{ref}"
     bases = ", ".join(f"{safe(name)} ({len(projects[key])} ficheiros)" for key, name in tool["bases"].items())
     return (f"**{safe(tool['name'])}** {safe(tool['version'])} está pronta para ser vista.\n\n"
+            f"- O que diz que faz: {safe(plugins.english(raw.get('description')))}\n- Plugin do Claude: {'sim, com essa descrição' if raw['command'] else 'não, só se usa com o rato'}\n"
             f"- Comando: `easytp {tool['id']}`\n- Bases: {bases}\n- Interface própria: {'sim' if tool['ui'] else 'não, usa o formulário da app'}\n"
             f"- {'O que mudou' if old else 'Código'}: [{ref[:7]}]({changes})\n\n"
             f"Quem gere a lista vê o código e responde `/aprovar`. Se mudares alguma coisa entretanto, avisa aqui.\n\n<!-- verificada {repo} {ref} -->")
 
 
 def entry(repo, ref, tool, raw):
-    return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", "")}
+    return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", ""), "command": raw["command"]}
 
 
 def approve_own(repo, owner, approved):
@@ -129,9 +141,11 @@ def save(approved, message):
     with open(LIST, "w", encoding="utf-8", newline="\n") as file:
         json.dump(dict(sorted(approved.items())), file, ensure_ascii=False, indent=2)
         file.write("\n")
+    plugins.build(approved)
     subprocess.run(["git", "config", "user.name", BOT], check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "commit", "-qm", message, "--", LIST], check=True)
+    subprocess.run(["git", "add", "-A", "--", LIST, *plugins.FOLDERS], check=True)
+    subprocess.run(["git", "commit", "-qm", message], check=True)
     subprocess.run(["git", "pull", "-q", "--rebase"], check=True)  # pode ter havido outra aprovação ao mesmo tempo
     subprocess.run(["git", "push", "-q"], check=True)
 
