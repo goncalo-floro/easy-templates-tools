@@ -144,7 +144,7 @@ def save(approved, message):
     plugins.build(approved)
     subprocess.run(["git", "config", "user.name", BOT], check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", "-A", "--", LIST, *plugins.FOLDERS], check=True)
+    subprocess.run(["git", "add", "-A", "-f", "--", LIST, *plugins.FOLDERS], check=True)
     subprocess.run(["git", "commit", "-qm", message], check=True)
     subprocess.run(["git", "pull", "-q", "--rebase"], check=True)  # pode ter havido outra aprovação ao mesmo tempo
     subprocess.run(["git", "push", "-q"], check=True)

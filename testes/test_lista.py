@@ -120,7 +120,7 @@ class ListTest(unittest.TestCase):
         listed = lambda: json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))["plugins"]  # noqa: E731
         self.assertEqual((listed(), self.approved()["rpg"]["command"], os.path.exists("plugins")), ([], False, False))  # só com o rato
         bad = 'Um "RPG": <b>x</b>\n---\nname: outro'
-        self.zip = package({"description": bad}, **{"package.json": '{"bin": {"rpg": "rpg.mjs"}}'})
+        self.zip = package({"description": bad}, **{"package.json": '{"bin": {"rpg": "rpg.mjs"}}', "rpg.mjs": "//", "tests/x.py": "", "big.txt": "x" * 300000})
         self.assertIn("sim, com essa descrição", self.run_event("/verificar"))
         self.run_event("/aprovar")
         self.assertEqual([p["name"] for p in listed()], ["easytp-rpg"])
@@ -128,7 +128,8 @@ class ListTest(unittest.TestCase):
             head = file.read().split("\n---\n")[0].splitlines()
         self.assertEqual((len(head), head[1]), (3, "name: rpg"))  # a descrição não consegue juntar linhas ao princípio
         self.assertTrue(json.loads(head[2].split(": ", 1)[1]).endswith('Um "RPG": <b>x</b> --- name: outro'))
-        self.assertTrue(os.path.getsize("plugins/easytp-rpg/scripts/easytp.mjs"))
+        self.assertTrue(os.path.isfile("plugins/easytp-rpg/tool/rpg.mjs"))
+        self.assertFalse(os.path.exists("plugins/easytp-rpg/tool/tests") or os.path.exists("plugins/easytp-rpg/tool/big.txt"))
         self.run_event("/remover rpg")
         self.assertEqual((listed(), os.path.exists("plugins")), ([], False))
 

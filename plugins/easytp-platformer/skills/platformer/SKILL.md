@@ -9,7 +9,7 @@ Make your own platform game and export it to Godot or Pygame, or ready to play i
 
 This tool turns one short JSON file into a complete, tested project. Write only that file, not the project: everything else comes ready.
 
-`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/scripts/easytp.mjs" platformer`. It needs Node.js 20 or newer, and git.
+`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/game.mjs"`. It needs Node.js 20 or newer. The guide and the new projects may write it as `npx`: use `TOOL` instead, it is the same thing.
 
 ## Steps
 
@@ -26,5 +26,5 @@ Change the JSON file that is inside the project, not the files made from it, and
 
 ## If something fails
 
-- **Can't reach GitHub:** the tool is downloaded from there the first time. Say so.
+- **A base says it is missing files:** a few outputs need programs that are too big for a plugin. The message says where to get them. The other bases work.
 - **People who prefer the mouse:** the README at https://github.com/goncalo-floro/easytp-platformer links to a visual editor, when the tool has one.

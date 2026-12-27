@@ -1,0 +1,134 @@
+{
+  "easytp": 1,
+  "id": "platformer",
+  "name": {
+    "pt": "Platformer",
+    "en": "Platformer"
+  },
+  "version": "0.8.0",
+  "description": {
+    "pt": "Faz o teu jogo de plataformas e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
+    "en": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
+  },
+  "bases": {
+    "godot": "Godot 4",
+    "pygame": "Python (Pygame)",
+    "ready": "Pronto a jogar (só pela interface)"
+  },
+  "options": {
+    "hero": {
+      "type": "choice",
+      "name": {
+        "pt": "Boneco",
+        "en": "Character"
+      },
+      "choices": {
+        "sprout": {
+          "pt": "Rebento",
+          "en": "Sprout"
+        },
+        "cat": {
+          "pt": "Gato",
+          "en": "Cat"
+        },
+        "robot": {
+          "pt": "Robô",
+          "en": "Robot"
+        }
+      }
+    },
+    "theme": {
+      "type": "choice",
+      "name": {
+        "pt": "Mundo",
+        "en": "World"
+      },
+      "choices": {
+        "forest": {
+          "pt": "Floresta",
+          "en": "Forest"
+        },
+        "desert": {
+          "pt": "Deserto",
+          "en": "Desert"
+        },
+        "snow": {
+          "pt": "Neve",
+          "en": "Snow"
+        }
+      }
+    },
+    "lives": {
+      "type": "number",
+      "name": {
+        "pt": "Corações",
+        "en": "Hearts"
+      },
+      "min": 1,
+      "max": 9,
+      "default": 3
+    },
+    "speed": {
+      "type": "number",
+      "name": {
+        "pt": "Velocidade, em quadrados por segundo",
+        "en": "Speed, in tiles per second"
+      },
+      "min": 3,
+      "max": 14,
+      "default": 7
+    },
+    "jump": {
+      "type": "number",
+      "name": {
+        "pt": "Altura do salto, em quadrados",
+        "en": "Jump height, in tiles"
+      },
+      "min": 2,
+      "max": 6,
+      "default": 3
+    },
+    "double-jump": {
+      "name": {
+        "pt": "Salto duplo",
+        "en": "Double jump"
+      }
+    },
+    "wall-jump": {
+      "name": {
+        "pt": "Saltar nas paredes",
+        "en": "Wall jump"
+      }
+    },
+    "language": {
+      "type": "choice",
+      "name": {
+        "pt": "Língua do jogo",
+        "en": "Game language"
+      },
+      "choices": {
+        "pt": "Português",
+        "en": "English"
+      }
+    },
+    "example": {
+      "name": {
+        "pt": "Juntar o jogo de exemplo",
+        "en": "Add the example game"
+      },
+      "default": true
+    },
+    "windows": {
+      "name": {
+        "pt": "Programas de Windows (só no site)",
+        "en": "Windows programs (only on the website)"
+      }
+    },
+    "web": {
+      "name": {
+        "pt": "Página para o browser e o telemóvel (só pela interface)",
+        "en": "Page for browsers and phones (only from the interface)"
+      }
+    }
+  }
+}

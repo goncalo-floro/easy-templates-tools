@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platformer</title>
+  <link rel="stylesheet" href="tutorial.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="tabs" role="tablist"></div>
+    <div class="actions">
+      <button type="button" id="undo" class="plain"></button><button type="button" id="redo" class="plain"></button><button type="button" id="file" class="plain"></button><button type="button" id="help" class="plain tutorial-switch" role="switch"><i></i></button>
+      <button type="button" id="try"></button><button type="button" id="create" class="main"></button>
+    </div>
+  </header>
+  <p id="problem" role="status"></p><p id="notice" role="alert"></p>
+  <div id="view-tabs"></div>
+  <div id="game" hidden>
+    <div class="bar"><p id="game-log" role="status"></p><span class="space"></span><button type="button" id="game-again"></button><button type="button" id="game-stop" class="main"></button></div>
+    <div id="game-box"></div>
+  </div>
+  <script src="lang.js"></script>
+  <script src="easytp.js"></script>
+  <script src="tileset.js"></script>
+  <script src="model.js"></script>
+  <script src="godot.js"></script>
+  <script src="pygame.js"></script>
+  <script src="targets.js"></script>
+  <script src="assets.js"></script>
+  <script src="engine.js"></script>
+  <script src="base.js"></script>
+  <script src="studio.js"></script>
+  <script src="levels.js"></script>
+  <script src="screens.js"></script>
+  <script src="sounds.js"></script>
+  <script src="tutorial.js"></script>
+  <script src="steps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
