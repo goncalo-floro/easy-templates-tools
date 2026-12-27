@@ -12,7 +12,7 @@ You write one short JSON file. The person opens it in the free editor at <<site>
 ## Steps
 
 1. Read `FORMAT.md`, next to this file. It has everything the file can hold.
-2. Ask only what you can't decide. Then write the file, using what the person told you and only the fields it needs. Never invent testimonials, clients, prices or numbers: leave that part out.
+2. Ask only what you can't decide. Then write the file, using what the person told you and only the fields it needs. Never invent testimonials, clients, prices or numbers: leave that part out. Leave pictures and sounds out too: the person adds their own in the editor.
 3. Check the file against `FORMAT.md` before you hand it over: it must be valid JSON, without comments, and use only the fields and names listed there.
 4. Give the person the file, named `<<id>>.json`. If you can't make files, give the text in one code block.
 5. Tell them how to use it, in their language and in a few words:

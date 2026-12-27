@@ -131,11 +131,13 @@ class ListTest(unittest.TestCase):
         self.assertTrue(os.path.isfile("plugins/easytp-rpg/tool/rpg.mjs"))
         self.assertFalse(os.path.exists("plugins/easytp-rpg/tool/tests") or os.path.exists("plugins/easytp-rpg/tool/big.txt"))
         self.assertFalse(os.path.exists("directory"))  # sem FORMAT.md não há versão só de texto
-        self.zip = package(**{"package.json": '{"homepage": "https://ana.github.io/rpg/", "bin": {"rpg": "rpg.mjs"}}', "rpg.mjs": "//", "FORMAT.md": "# O ficheiro\n"})
+        self.zip = package(**{"package.json": '{"homepage": "https://ana.github.io/rpg/", "bin": {"rpg": "rpg.mjs"}}', "rpg.mjs": "//", "FORMAT.md": "# O ficheiro\n\nTexto.\n\n## Imagens\n\nEscreve `x.png`.\n"})
         self.run_event("/verificar")
         self.run_event("/aprovar")
         files = sorted(os.path.relpath(os.path.join(root, name), "directory/easytp-rpg").replace(os.sep, "/") for root, _, names in os.walk("directory") for name in names)
         self.assertEqual(files, [".claude-plugin/icon.png", ".claude-plugin/plugin.json", "LICENSE", "README.md", "skills/rpg/FORMAT.md", "skills/rpg/SKILL.md"])  # o diretório do Claude não aceita código
+        with open("directory/easytp-rpg/skills/rpg/FORMAT.md", encoding="utf-8") as file:
+            self.assertEqual(file.read(), "# O ficheiro\n\nTexto.\n")  # um nome de imagem faz o diretório recusar o ícone
         with open("directory/easytp-rpg/skills/rpg/SKILL.md", encoding="utf-8") as file:
             text = file.read()
         self.assertTrue("https://ana.github.io/rpg/" in text and "<<" not in text and "$" not in text)

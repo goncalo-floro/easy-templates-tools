@@ -57,7 +57,3 @@ All of them accept `tone` (`plain`, `tint`, `strong`), `id` and, on sites with o
 | `contact` | `title`, `text`, `email`, `links` [`text`, `url`] |
 
 Colors adjust themselves so that text is always readable, so any color works.
-
-## Pictures
-
-Leave them out unless the person already has the files: the editor has a place for each one, and the person adds them there. If the person does have them, write `"image": "images/photo.jpg"`, with `alt` saying what it shows. The editor then asks for those files.

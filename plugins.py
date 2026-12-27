@@ -30,6 +30,12 @@ def plain(text):
     return re.sub(r"([\\`*_\[\]<>])", r"\\\1", text)
 
 
+def imageless(text):
+    """Tira do guia os parágrafos que dão o nome de um ficheiro de imagem: com eles, o diretório do Claude recusa o ícone. No site, a pessoa junta as imagens na mesma."""
+    parts = [part for part in text.strip().split("\n\n") if not re.search(r"\.(png|jpe?g|webp|gif|svg|ico|avif|bmp)\b", part, re.I)]
+    return "\n\n".join(part for i, part in enumerate(parts) if not (part.startswith("## ") and "\n" not in part and (i + 1 == len(parts) or parts[i + 1].startswith("## ")))) + "\n"
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as file:
@@ -93,7 +99,7 @@ def build(tools):
             # A versão é a da ferramenta, para quem a tem saber que há uma nova.
             write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": tool["version"], "description": about, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
         if guide:
-            write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), guide)
+            write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
     write(os.path.join(".claude-plugin", "marketplace.json"), json.dumps({"name": "easy-templates", "description": "Tools that start whole projects from one short file. Add only the ones you want.", "owner": {"name": "Gonçalo Floro"}, "plugins": listed}, ensure_ascii=False, indent=2) + "\n")
 

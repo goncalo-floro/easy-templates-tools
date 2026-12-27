@@ -78,5 +78,3 @@ The character has `attack` (J), `shoot` (K) and `dash` (L), and can have up to 6
 ## Pictures and sounds
 
 Leave them out unless the person already has the files. The editor has a place for each one, and the person adds them there. The game comes with its own drawings and with no sounds.
-
-If the person does have them, write the file name: `"image": "ghost.png", "frames": 4, "fps": 8` for a strip of equal frames side by side, or `"sounds": { "jump": "jump.wav" }`. The editor then asks for those files. Art that is not pixel art needs `"smooth": true` at the top.
