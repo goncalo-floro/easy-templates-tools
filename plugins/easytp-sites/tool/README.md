@@ -44,12 +44,14 @@ Em React, Vue e Astro, cada bloco é um componente e o conteúdo está todo em `
 O site inteiro é um ficheiro curto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#b2bbaa03b870dd7aaf9709789671f8a076c706f2 help                          # o guia
-npx -y github:goncalo-floro/easytp-sites#b2bbaa03b870dd7aaf9709789671f8a076c706f2 example portfolio > site.json  # um ponto de partida
-npx -y github:goncalo-floro/easytp-sites#b2bbaa03b870dd7aaf9709789671f8a076c706f2 new site.json --base astro     # html, react, vue ou astro
+npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 help                          # o guia
+npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 example portfolio > site.json  # um ponto de partida
+npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 new site.json --base astro     # html, react, vue ou astro
 ```
 
 O formato está em [GUIDE.md](GUIDE.md). O comando diz onde está cada erro e o que falta traduzir.
+
+Não tens onde correr comandos? Pede a uma IA que escreva esse ficheiro, com o guia [FORMAT.md](FORMAT.md), e no site escolhe **Abrir ou recomeçar**: abre-se o ficheiro ou cola-se o texto. Se tiver erros, o site diz quais são.
 
 <details>
 <summary><b>Para quem mexe nesta ferramenta</b></summary>

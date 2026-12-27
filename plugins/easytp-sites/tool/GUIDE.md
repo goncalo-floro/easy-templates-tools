@@ -9,7 +9,7 @@ node site.mjs new site.json --base react        # html, react, vue ou astro. Cri
 node site.mjs update "O meu site"               # só em html: volta a escrever as páginas
 ```
 
-De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#b2bbaa03b870dd7aaf9709789671f8a076c706f2` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
+De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
 
 ## Exemplo
 
