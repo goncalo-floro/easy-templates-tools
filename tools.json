@@ -1,15 +1,15 @@
 {
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "9c9c0085057bf03d238a2d22ee5388edbf1cc003",
-    "version": "0.4.0",
+    "ref": "e93b8022de3b313d899f41ef2589a8b7fe24dc8a",
+    "version": "0.5.1",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
     },
     "description": {
-      "pt": "Faz o teu jogo de plataformas e exporta-o para Godot, Pygame ou Web: personagens, golpes, inimigos, armadilhas, níveis, ecrãs e sons.",
-      "en": "Make your own platform game and export it to Godot, Pygame or the web: characters, attacks, enemies, traps, levels, screens and sounds."
+      "pt": "Faz o teu jogo de plataformas e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
+      "en": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
     }
   }
 }
