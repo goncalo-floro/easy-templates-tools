@@ -65,8 +65,8 @@ class ListTest(unittest.TestCase):
         else:
             return json.dumps([self.comments])
 
-    def run_event(self, order=None, who="OWNER", body=BODY):
-        event = {"repository": {"full_name": "g/l"}, "issue": {"number": 1, "body": body}}
+    def run_event(self, order=None, who="OWNER", body=BODY, where="g/l"):
+        event = {"repository": {"full_name": where}, "issue": {"number": 1, "body": body}}
         if order:
             event["comment"] = {"body": order, "author_association": who}
             self.comments.append({"user": {"login": "x"}, "body": order})
@@ -98,6 +98,21 @@ class ListTest(unittest.TestCase):
         self.assertEqual(self.approved()["rpg"]["ref"], NEW)
         self.assertIn("saiu da lista", self.run_event("/remover rpg"))
         self.assertEqual(self.approved(), {})
+
+    def test_the_address_can_come_in_the_order(self):
+        for body in ("", None):  # o formulário chegou vazio
+            self.assertIn("Não percebi qual é o repositório", self.run_event("/verificar", body=body))
+        self.assertIn("é de outra pessoa", self.run_event("/aprovar ana/easytp-rpg", body=""))
+        self.assertEqual((self.approved(), self.closed), ({}, False))
+        self.assertIn("está pronta", self.run_event("/verificar https://github.com/ana/easytp-rpg", body=""))
+        self.assertIn("easytp install rpg", self.run_event("/aprovar", body=""))
+        self.write({})
+        self.closed = False
+        self.assertIsNone(self.run_event("/aprovar ana/easytp-rpg", "NONE", "", "ana/lista"))
+        self.assertIn("easytp install rpg", self.run_event("/aprovar ana/easytp-rpg", body="", where="ana/lista"))  # a sua, de uma vez
+        self.assertEqual((self.approved()["rpg"]["ref"], self.closed), (OLD, True))
+        for wrong in ("ana", "a b", "../x"):
+            self.assertIn("Não deu", self.run_event(f"/aprovar {wrong}", body="", where="ana/lista"))
 
     def test_only_the_owner_gives_orders(self):
         self.run_event()

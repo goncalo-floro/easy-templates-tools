@@ -27,7 +27,7 @@ def repo_in(body):
     """O repositório escrito no formulário."""
     found = re.search(r"### Repositório\s+(?:https?://(?:www\.)?github\.com/)?([A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+?)(?:\.git)?/?\s*(?:\n|$)", body or "")
     if not found:
-        raise TemplateError("Não percebi qual é o repositório. Escreve o endereço, por exemplo `https://github.com/ana/easytp-rpg`, e faz um pedido novo.")
+        raise TemplateError("Não percebi qual é o repositório. Escreve o endereço, por exemplo `https://github.com/ana/easytp-rpg`, e faz um pedido novo. Quem gere a lista também o pode escrever aqui: `/verificar ana/easytp-rpg`.")
     return found[1]
 
 
@@ -100,6 +100,20 @@ def entry(repo, ref, tool, raw):
     return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", "")}
 
 
+def approve_own(repo, owner, approved):
+    """Uma ferramenta do próprio dono da lista verifica-se e aceita-se de uma vez."""
+    if repo.split("/")[0].lower() != owner.lower():
+        raise TemplateError(f"`{repo}` é de outra pessoa. Escreve primeiro `/verificar {repo}`, vê o código, e depois `/aprovar`.")
+    ref = last_commit(repo)
+    tool, raw, _ = check(repo, ref, approved)
+    approved[tool["id"]] = entry(repo, ref, tool, raw)
+    return tool["id"], accepted(tool["id"])
+
+
+def accepted(tool_id):
+    return f"Aceite. Já aparece na app e em `easytp tools`, e instala-se com:\n\n```bash\neasytp install {tool_id}\n```"
+
+
 def approve(comments, approved):
     """Aceita exatamente a versão que foi verificada, e não a que lá estiver agora."""
     marks = [m for c in comments if c["user"]["login"] == BOT for m in MARK.findall(c["body"])]
@@ -108,7 +122,7 @@ def approve(comments, approved):
     repo, ref = marks[-1]
     tool, raw, _ = check(repo, ref, approved)
     approved[tool["id"]] = entry(repo, ref, tool, raw)
-    return tool["id"], f"Aceite. Já aparece na app e em `easytp tools`, e instala-se com:\n\n```bash\neasytp install {tool['id']}\n```"
+    return tool["id"], accepted(tool["id"])
 
 
 def save(approved, message):
@@ -163,7 +177,11 @@ def main(event):
     close = None
     try:
         if order[0] == "/verificar":
-            answer = verify(event["issue"]["body"], approved)
+            answer = verify(f"### Repositório\n\n{" ".join(order[1:])}\n" if len(order) > 1 else event["issue"]["body"], approved)
+        elif order[0] == "/aprovar" and len(order) > 1:
+            tool_id, answer = approve_own(repo_in(f"### Repositório\n\n{" ".join(order[1:])}\n"), where.split("/")[0], approved)
+            save(approved, f"Aceita {tool_id}")
+            close = "completed"
         elif order[0] == "/aprovar":
             comments = json.loads(gh("api", f"repos/{where}/issues/{number}/comments?per_page=100", "--paginate", "--slurp"))
             tool_id, answer = approve([c for page in comments for c in page], approved)

@@ -30,6 +30,7 @@ Responde ao pedido com:
 |---|---|
 | `/aprovar` | Aceita a versão que foi verificada |
 | `/verificar` | Verifica outra vez, se a pessoa mudou alguma coisa |
+| `/aprovar utilizador/repositorio` | Verifica e aceita de uma vez. Só para as tuas ferramentas |
 | `/remover nome` | Tira uma ferramenta da lista |
 
 As ferramentas do dono desta lista só precisam de `/aprovar` da primeira vez. Depois, cada release nova entra sozinha, em menos de uma hora, ou logo se carregares em **Run workflow** em [Próprias](https://github.com/goncalo-floro/easy-templates-tools/actions/workflows/proprias.yml).
