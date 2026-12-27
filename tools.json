@@ -11,5 +11,18 @@
       "pt": "Faz o teu jogo de plataformas e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
       "en": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
     }
+  },
+  "sites": {
+    "repo": "goncalo-floro/easytp-sites",
+    "ref": "b2bbaa03b870dd7aaf9709789671f8a076c706f2",
+    "version": "0.1.0",
+    "name": {
+      "pt": "Sites",
+      "en": "Sites"
+    },
+    "description": {
+      "pt": "Faz um site em várias línguas, pronto para o GitHub Pages, em HTML, React, Vue ou Astro.",
+      "en": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
+    }
   }
 }
