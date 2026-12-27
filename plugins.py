@@ -1,5 +1,8 @@
 """Escreve um plugin do Claude por cada ferramenta de tools.json, com ela lá dentro, e a lista deles. Uso: python plugins.py
 
+Em directory/ fica uma versão só de texto, para o diretório público do Claude, que não aceita código: o Claude escreve o ficheiro e a pessoa abre-o
+no site da ferramenta. Só a têm as ferramentas com um FORMAT.md, que explica o ficheiro, e com o endereço do site em "homepage" no package.json.
+
 Corre sozinho sempre que se aceita, atualiza ou tira uma ferramenta. Não mudes plugins/ à mão: muda modelo/.
 """
 import json
@@ -12,7 +15,7 @@ from easy_templates import tools as easytp
 
 HOME = os.path.dirname(os.path.abspath(__file__))
 REPO = "goncalo-floro/easy-templates-tools"
-FOLDERS = (".claude-plugin", "plugins")
+FOLDERS = (".claude-plugin", "plugins", "directory")
 # O que o comando não usa, e os limites do diretório de plugins do Claude: ficheiros até 256 KiB, e 512 ao todo.
 OUTSIDE, BIGGEST, MOST = {".git", ".github", ".gitattributes", "demo", "docs", "making", "site", "testes", "tests"}, 256 * 1024, 500
 
@@ -34,12 +37,16 @@ def write(path, text):
 
 
 def bundle(tool, folder):
-    """Copia a versão aceite da ferramenta para dentro do plugin. Devolve o ficheiro do comando."""
+    """Copia a versão aceite da ferramenta para dentro do plugin. Devolve o ficheiro do comando, o endereço do site e o guia do ficheiro, se os houver."""
     with tempfile.TemporaryDirectory() as temp:
         source = os.path.join(temp, "tool")
         easytp.unpack(easytp.download(f"https://codeload.github.com/{tool['repo']}/zip/{tool['ref']}"), source)
         with open(os.path.join(source, "package.json"), encoding="utf-8-sig") as file:
-            command = os.path.normpath(next(iter(json.load(file)["bin"].values())))
+            package = json.load(file)
+        command, site, guide = os.path.normpath(next(iter(package["bin"].values()))), str(package.get("homepage") or ""), ""
+        if re.fullmatch(r"https://[\w./-]+", site) and os.path.isfile(os.path.join(source, "FORMAT.md")):
+            with open(os.path.join(source, "FORMAT.md"), encoding="utf-8-sig") as file:
+                guide = file.read()
         count = 0
         for root, folders, names in os.walk(source):
             if root == source:
@@ -60,7 +67,7 @@ def bundle(tool, folder):
                 count += 1
         if not os.path.isfile(os.path.join(folder, command)) or count > MOST:
             raise easytp.TemplateError(f"Não dá para fazer o plugin do Claude: {'o comando do package.json não existe' if count <= MOST else f'são {count} ficheiros, e o máximo é {MOST}'}.")
-    return command.replace(os.sep, "/")
+    return command.replace(os.sep, "/"), site, guide
 
 
 def build(tools):
@@ -71,15 +78,22 @@ def build(tools):
         if not tool.get("command"):
             continue  # só se usa com o rato, por isso o Claude não a sabe usar
         name, about, plugin, owner = english(tool["name"], tool_id), english(tool.get("description"), tool_id), f"easytp-{tool_id}", tool["repo"].split("/")[0]
-        values = {"id": tool_id, "name": plain(name), "about": plain(about), "repo": tool["repo"], "owner": owner, "plugin": plugin, "list": REPO, "command": bundle(tool, os.path.join("plugins", plugin, "tool")), "version": tool["version"], "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {about}", ensure_ascii=False)}
-        for source, target in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
-            with open(os.path.join(HOME, "modelo", source), encoding="utf-8") as file:
-                write(os.path.join("plugins", plugin, target), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], file.read()))
-        for source, target in (("LICENSE", "LICENSE"), ("icon.png", ".claude-plugin/icon.png")):
-            os.makedirs(os.path.dirname(os.path.join("plugins", plugin, target)), exist_ok=True)
-            shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join("plugins", plugin, target))
-        # A versão é a da ferramenta, para quem a tem saber que há uma nova.
-        write(os.path.join("plugins", plugin, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": tool["version"], "description": about, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
+        command, site, guide = bundle(tool, os.path.join("plugins", plugin, "tool"))
+        values = {"id": tool_id, "name": plain(name), "about": plain(about), "repo": tool["repo"], "owner": owner, "plugin": plugin, "list": REPO, "command": command, "site": site, "version": tool["version"], "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {about}", ensure_ascii=False)}
+        for folder, models in (("plugins", "modelo"), ("directory", os.path.join("modelo", "texto"))):
+            if folder == "directory" and not guide:
+                continue
+            target = os.path.join(folder, plugin)
+            for source, path in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
+                with open(os.path.join(HOME, models, source), encoding="utf-8") as file:
+                    write(os.path.join(target, path), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], file.read()))
+            for source, path in (("LICENSE", "LICENSE"), ("icon.png", ".claude-plugin/icon.png")):
+                os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
+                shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
+            # A versão é a da ferramenta, para quem a tem saber que há uma nova.
+            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": tool["version"], "description": about, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
+        if guide:
+            write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), guide)
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
     write(os.path.join(".claude-plugin", "marketplace.json"), json.dumps({"name": "easy-templates", "description": "Tools that start whole projects from one short file. Add only the ones you want.", "owner": {"name": "Gonçalo Floro"}, "plugins": listed}, ensure_ascii=False, indent=2) + "\n")
 
