@@ -136,6 +136,8 @@ class ListTest(unittest.TestCase):
         self.run_event("/aprovar")
         files = sorted(os.path.relpath(os.path.join(root, name), "directory/easytp-rpg").replace(os.sep, "/") for root, _, names in os.walk("directory") for name in names)
         self.assertEqual(files, [".claude-plugin/icon.png", ".claude-plugin/plugin.json", "LICENSE", "README.md", "skills/rpg/FORMAT.md", "skills/rpg/SKILL.md"])  # o diretório do Claude não aceita código
+        versions = [json.load(open(f"{folder}/easytp-rpg/.claude-plugin/plugin.json", encoding="utf-8"))["version"] for folder in ("plugins", "directory")]
+        self.assertEqual(versions, [self.approved()["rpg"]["version"], lista.plugins.numbered(self.approved()["rpg"]["version"])])
         with open("directory/easytp-rpg/skills/rpg/FORMAT.md", encoding="utf-8") as file:
             self.assertEqual(file.read(), "# O ficheiro\n\nTexto.\n")  # um nome de imagem faz o diretório recusar o ícone
         with open("directory/easytp-rpg/skills/rpg/SKILL.md", encoding="utf-8") as file:

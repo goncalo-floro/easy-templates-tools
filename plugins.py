@@ -30,6 +30,16 @@ def plain(text):
     return re.sub(r"([\\`*_\[\]<>])", r"\\\1", text)
 
 
+# Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
+TEXT = 1
+
+
+def numbered(version):
+    """A versão no diretório: a da ferramenta, com TEXT no fim. 0.9.0 dá 0.9.1, e 0.9.1 dá 0.9.101, por isso sobe sempre com qualquer das duas."""
+    first, second, third = (re.findall(r"\d+", version) + ["0", "0", "0"])[:3]
+    return f"{first}.{second}.{int(third) * 100 + TEXT}"
+
+
 def imageless(text):
     """Tira do guia os parágrafos que dão o nome de um ficheiro de imagem: com eles, o diretório do Claude recusa o ícone. No site, a pessoa junta as imagens na mesma."""
     parts = [part for part in text.strip().split("\n\n") if not re.search(r"\.(png|jpe?g|webp|gif|svg|ico|avif|bmp)\b", part, re.I)]
@@ -97,7 +107,7 @@ def build(tools):
                 os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
                 shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
             # A versão é a da ferramenta, para quem a tem saber que há uma nova.
-            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": tool["version"], "description": about, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
+            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": numbered(tool["version"]) if folder == "directory" else tool["version"], "description": about, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
         if guide:
             write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
