@@ -32,7 +32,7 @@ def plain(text):
 
 # Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
 TEXT = 4
-TEXTS = {"platformer": 5, "sites": 5}  # as que já mudaram mais vezes do que as outras
+TEXTS = {"platformer": 5, "sites": 5, "tests": 5}  # as que já mudaram mais vezes do que as outras
 
 
 def numbered(version, tool_id=""):
@@ -43,7 +43,9 @@ def numbered(version, tool_id=""):
 
 def imageless(text):
     """Tira do guia os parágrafos que dão o nome de um ficheiro de imagem: com eles, o diretório do Claude recusa o ícone. No site, a pessoa junta as imagens na mesma."""
-    parts = [part for part in text.strip().split("\n\n") if not re.search(r"\.(png|jpe?g|webp|gif|svg|ico|avif|bmp)\b", part, re.I)]
+    image = re.compile(r"\.(png|jpe?g|webp|gif|svg|ico|avif|bmp)\b", re.I)
+    parts = ["\n".join(line for line in part.split("\n") if not image.search(line)) if part.startswith("|") else part for part in text.strip().split("\n\n")]  # de uma tabela sai só a linha
+    parts = [part for part in parts if not image.search(part)]
     return "\n\n".join(part for i, part in enumerate(parts) if not (part.startswith("## ") and "\n" not in part and (i + 1 == len(parts) or parts[i + 1].startswith("## ")))) + "\n"
 
 
