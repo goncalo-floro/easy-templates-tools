@@ -14,7 +14,7 @@ Está bem quando acaba em `OK` e não aparece nenhum `ERROR`.
 Se houver, níveis, inimigos, armadilhas, movimentos e ecrãs mudam-se lá, porque é muito mais curto do que mexer nos `.tscn`:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#4312ce44e2d28cd9cb90534137d37bad2354cd04 update recipe.json
+npx -y github:goncalo-floro/easytp-platformer#01ff7aff0341bac10d541abefb949be6b7bf66f1 update recipe.json
 ```
 
 O formato está no `RECIPE.md` de https://github.com/goncalo-floro/easytp-platformer. O `update` volta a escrever as cenas e os recursos, mas não os `.gd`. Se alguém já mudou os níveis no editor do Godot, não uses o `update`, porque perdia-se esse trabalho: apaga o `recipe.json` e continua no editor.

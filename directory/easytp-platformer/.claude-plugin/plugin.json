@@ -1,7 +1,7 @@
 {
   "name": "easytp-platformer",
   "displayName": "Platformer",
-  "version": "0.9.1",
+  "version": "0.9.101",
   "description": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.",
   "author": {
     "name": "goncalo-floro",
