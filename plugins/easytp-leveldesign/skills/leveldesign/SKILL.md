@@ -7,24 +7,15 @@ description: "Use when someone wants what this makes, new or changed later: Look
 
 Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map.
 
-This tool turns one short JSON file into a complete, tested project. Write only that file, not the project: everything else comes ready.
+`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/leveldesign.mjs"`. It needs Node.js 20 or newer.
 
-`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/leveldesign.mjs"`. It needs Node.js 20 or newer. The guide and the new projects may write it as `npx`: use `TOOL` instead, it is the same thing.
+This tool turns a drawing into words. Don't open the picture: the tool looks at it for you, reads the handwriting, and answers in a few lines.
 
 ## Steps
 
-1. `TOOL help` prints the format of the file. Read it once, instead of reading the tool's code.
-2. Write the file with only what differs from the example. Use what the person told you. Never invent testimonials, clients, prices or numbers: leave that part out, or ask.
-3. `TOOL check <file>` lists every mistake with where it is, and gives warnings. Fix the mistakes, and look at the warnings, because they usually point to a real problem.
-4. `TOOL new <file> [folder] --base <base>` makes the project. The help lists the bases. If the person didn't choose one, pick the simplest that does the job and say which.
-5. In the new project, read `AGENTS.md`, if there is one. It says where each thing is and how to test. Run that test.
-6. Tell the person how to open it, in one or two sentences.
+1. Is it a level for a platform game, and is the Platformer plugin installed? Then use its `draw` command instead of this tool: it goes straight from the drawing to the game.
+2. `TOOL read drawing.jpg` lists each thing, with its name, color, shape and place. `TOOL map drawing.jpg --cols 40` gives a map made of letters. Run only the one you need.
+3. If it warns that it read a text badly, open the small picture it names, not the drawing, and run it again with `--names 3=lava`. Things without a name keep their color and shape, and get one with `--names "red circle=enemy"`.
+4. `TOOL new drawing.jpg FOLDER` saves everything in a folder, if the person wants to keep it.
 
-## Changing it later
-
-Change the JSON file that is inside the project, not the files made from it, and follow `AGENTS.md`. Write code only for what the file can't describe.
-
-## If something fails
-
-- **A base says it is missing files:** a few outputs need programs that are too big for a plugin. The message says where to get them. The other bases work.
-- **People who prefer the mouse:** the README at https://github.com/goncalo-floro/easytp-leveldesign links to a visual editor, when the tool has one.
+It takes PNG and JPG: photos of paper, drawings made on a computer, and pixel art. `TOOL help` has the rest, and you rarely need it.

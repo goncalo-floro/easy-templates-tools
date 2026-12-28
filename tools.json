@@ -1,8 +1,8 @@
 {
   "leveldesign": {
     "repo": "goncalo-floro/easytp-leveldesign",
-    "ref": "8f8d4f0c46d1e821cc9e714425e3db5474a12c61",
-    "version": "0.1.0",
+    "ref": "d5ce2963106c9e91b581cf333d55917d61ad3462",
+    "version": "0.1.1",
     "name": {
       "pt": "Level Design",
       "en": "Level Design"
@@ -15,15 +15,15 @@
   },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "90b2eba5688767e5355b2311f893756647f17ea8",
-    "version": "0.13.0",
+    "ref": "cf160b377f524a9ed2f4dbaab9435dce23c4ef06",
+    "version": "0.13.1",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
     },
     "description": {
-      "pt": "Faz o teu jogo de plataformas e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
-      "en": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
+      "pt": "Faz o teu jogo de plataformas, até de uma fotografia de um desenho, e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
+      "en": "Make your own platform game, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones."
     },
     "command": true
   },
@@ -43,11 +43,11 @@
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "7a76180ef3b4bee47967402d055ee349acce137d",
-    "version": "0.1.1",
+    "ref": "58a1983579018a4d703993f6a66c3f079d06c531",
+    "version": "0.1.2",
     "name": {
       "pt": "Testes",
-      "en": "Site Tests"
+      "en": "Tests"
     },
     "description": {
       "pt": "Testa o teu site sozinho, a partir de uma lista curta, e diz em poucas linhas o que falhou.",

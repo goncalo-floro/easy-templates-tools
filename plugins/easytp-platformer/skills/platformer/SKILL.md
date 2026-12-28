@@ -1,11 +1,11 @@
 ---
 name: platformer
-description: "Use when someone wants what this makes, new or changed later: Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
+description: "Use when someone wants what this makes, new or changed later: Make your own platform game, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones."
 ---
 
 # Platformer
 
-Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.
+Make your own platform game, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones.
 
 This tool turns one short JSON file into a complete, tested project. Write only that file, not the project: everything else comes ready.
 

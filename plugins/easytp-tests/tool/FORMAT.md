@@ -15,6 +15,14 @@ Write only what people do on the site. Every page is already checked without wri
 }
 ```
 
+## The same test many times
+
+Write it once and add `each`. `{}` is replaced by each value. With a table, each row gives names to its values, used as `{book}` or `{total}`:
+
+```json
+{ "name": "{n} of {book}", "each": [{ "book": "Maps", "n": 1, "total": 19 }, { "book": "Maps", "n": 4, "total": 60 }], "do": ["open /order", "choose Book = {book}", "type Quantity = {n}", "see #total = {total} €"] }
+```
+
 ## Steps
 
 Each step is one word and then what it is about: the text people see, the name of a field, or a CSS selector such as `#total` or `.card`. Each step waits by itself for up to 5 seconds, so don't add waits. A test starts at the home page unless it opens another one.
@@ -26,7 +34,7 @@ Each step is one word and then what it is about: the text people see, the name o
 | `type Email = ana@example.com` | writes in a field |
 | `choose Country = Portugal` | picks an option of a list |
 | `check I agree`, `uncheck I agree` | a box to tick |
-| `press Enter`, `upload Photo = photo.png` | a key, and a file next to the tests |
+| `press Enter`, `upload Resume = cv.pdf` | the keyboard, and a file next to the tests |
 | `drag Piece -> Box`, `drag Piece by 80 0` | drags onto something, or by a distance |
 | `see Level 1` | the text must be there, as whole words |
 | `see #total = 12 €`, `see Email = ana@example.com` | something must have exactly that text or value |
@@ -35,9 +43,8 @@ Each step is one word and then what it is about: the text people see, the name o
 | `title Shop`, `address /en/` | the title contains it, and the address is that |
 | `phone`, `computer`, `dark`, `light`, `language fr` | how the page is seen |
 | `frame #game`, then `frame` alone to leave | what is inside a frame |
-| `js cart.length === 2` | an expression that must be true |
 
-- **Every test needs at least one step that confirms something:** `see`, `gone`, `count`, `title`, `address` or `js`.
+- **Every test needs at least one step that confirms something:** `see`, `gone`, `count`, `title` or `address`.
 - `click "Save"` asks for the exact text, `click Save (2)` is the second one, and `click Save in #menu` looks only inside that place.
 - Use the texts exactly as they appear on the site. If you don't know them, ask, or read the page if you can. Don't guess.
 
@@ -51,10 +58,10 @@ Each step is one word and then what it is about: the text people see, the name o
 | `browsers` | which of `chromium`, `firefox` and `webkit`. All three without it |
 | `check` | which checks run on every page: `links`, `errors`, `pictures`, `phone`, `contrast`, `words`, `names`. All without it |
 | `pages`, `skip` | pages that no link leads to, and pages to leave out, such as `/old/*` |
-| `ignore` | parts of messages to keep quiet about |
+| `ignore` | parts of error messages that don't matter on this site |
 | `motion` | `true` keeps animations on. They are off so that tests don't fail by chance |
 
-`site` is one of these: `{ "folder": "public" }`, `{ "build": "npm run build", "folder": "dist" }`, `{ "start": "npm run dev", "url": "http://localhost:5173" }`, or `{ "url": "https://example.com" }` for a site that is already online.
+`site` is `{ "folder": "public" }`, the folder that holds the pages, or `{ "url": "https://example.com" }` for a site that is already online. Leave it out for a site that has to be built first: it is found by itself, and the person can change it in the editor.
 
 ## Good tests
 
