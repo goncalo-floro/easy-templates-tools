@@ -6,8 +6,11 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 
 Fazes tudo numa interface e experimentas logo ali, com o jogo a sério. No fim ficas com um projeto teu, com o código em `src/` e as imagens e os sons em `assets/`, pronto para lhe acrescentares o que quiseres.
 
+![O jogo de exemplo a ser jogado](https://raw.githubusercontent.com/goncalo-floro/goncalo-floro/main/platformer/jogo.gif)
+
 ![O editor de níveis](demo/interface.png)
 ![Um movimento, com a zona onde o golpe acerta](demo/moves.png)
+![As partículas e os momentos em que aparecem](demo/particles.png)
 
 ## Usar
 
@@ -38,8 +41,8 @@ O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://go
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#ee03bbf281618a9f3fb07c8f3f7285bc794f2cf6 help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#ee03bbf281618a9f3fb07c8f3f7285bc794f2cf6 new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#17a84a61f375515604fc41d7351b98600c95986c help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#17a84a61f375515604fc41d7351b98600c95986c new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.
@@ -56,9 +59,12 @@ Não tens onde correr comandos? Pede a uma IA que escreva esse ficheiro, com o g
 | **Mundo** | Objetos parados ou que se mexem, armadilhas que magoam, atordoam, prendem ou tornam lento, e cenários |
 | **Níveis** | Desenhar, percursos de inimigos e objetos, zonas com gravidade ou vento próprios, saídas para qualquer nível, e **pontos de controlo** |
 | **Ecrãs** | Menu, opções, controlos, pausa, vitória e derrota: arrastar, escrever, mudar cores e imagens |
+| **Partículas** | Poeira, brilhos, neve, vento... Muda-se a forma, as cores e o voo, e escolhe-se quando aparecem: ao saltar, ao acertar, no rasto de um projétil, num nível inteiro |
 | **Sons** | Os teus sons e músicas, em três faixas (botões, efeitos e música) que passam pela geral, cada uma com o seu volume |
 
-O jogo **guarda-se sozinho** ao chegar a um nível novo e a cada ponto de controlo, e no menu há um botão para continuar.
+O jogo **guarda-se sozinho** ao chegar a um nível novo e a cada ponto de controlo, e no menu há um botão para continuar. Quem já passou níveis pode **escolher por onde começa** ao carregar em Jogar.
+
+As partículas são desenhadas por código, sem precisar de mais imagens. Num telemóvel comprido o jogo enche o ecrã todo.
 
 Num movimento, **cada quadro diz o que faz**: andar, bater numa zona que desenhas, disparar ou tocar um som.
 
