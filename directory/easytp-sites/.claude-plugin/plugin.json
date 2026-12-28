@@ -1,8 +1,8 @@
 {
   "name": "easytp-sites",
   "displayName": "Sites",
-  "version": "0.7.104",
-  "description": "Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.",
+  "version": "0.7.105",
+  "description": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"

@@ -1,8 +1,8 @@
 {
   "name": "easytp-platformer",
   "displayName": "Platformer",
-  "version": "0.13.4",
-  "description": "Make a 2D platform game without coding: levels, enemies and bosses. Export to Godot or Pygame, or play it on Windows, in browsers and on phones.",
+  "version": "0.13.5",
+  "description": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"

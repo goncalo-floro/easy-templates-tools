@@ -32,12 +32,13 @@ def plain(text):
 
 # Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
 TEXT = 4
+TEXTS = {"platformer": 5, "sites": 5}  # as que já mudaram mais vezes do que as outras
 
 
-def numbered(version):
+def numbered(version, tool_id=""):
     """A versão no diretório: a da ferramenta, com TEXT no fim. 0.9.0 dá 0.9.1, e 0.9.1 dá 0.9.101, por isso sobe sempre com qualquer das duas."""
     first, second, third = (re.findall(r"\d+", version) + ["0", "0", "0"])[:3]
-    return f"{first}.{second}.{int(third) * 100 + TEXT}"
+    return f"{first}.{second}.{int(third) * 100 + TEXTS.get(tool_id, TEXT)}"
 
 
 def imageless(text):
@@ -117,7 +118,7 @@ def build(tools):
                 os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
                 shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
             # A versão é a da ferramenta, para quem a tem saber que há uma nova.
-            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": numbered(tool["version"]) if folder == "directory" else tool["version"], "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
+            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": numbered(tool["version"], tool_id) if folder == "directory" else tool["version"], "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
         if guide:
             write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
             # O que já está publicado fica com os textos iguais: o diretório recusa sozinho uma versão que os mude, porque têm endereços.
