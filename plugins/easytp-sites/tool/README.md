@@ -14,6 +14,7 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 - **Várias línguas:** o site abre na de quem o visita, e a ferramenta diz o que falta traduzir.
 - **As tuas cores:** baralha até gostares, prende as que queres manter, tira-as de uma imagem, ou cria os teus temas e guarda-os para outros sites.
 - **Movimento:** os blocos podem aparecer a subir, dos lados ou a saltar, e há 15 formas para arrastar para onde quiseres. Flutuam, rodam, seguem o rato, e quem visita pode agarrá-las e atirá-las.
+- **Ecrã inteiro:** usa o teu site como se já estivesse publicado, com os botões, o menu e as línguas a funcionar.
 - **O que é teu:** letras, logótipo, imagens, GIFs e vídeos.
 - **Claro e escuro, computador e telemóvel**, sem fazeres nada. As cores acertam-se para o texto se ler sempre.
 - **Contador de visitas**, se quiseres, sem precisar de conta.
@@ -49,9 +50,9 @@ Em React, Vue e Astro, cada bloco é um componente e o conteúdo está todo em `
 O site inteiro é um ficheiro curto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#8fece86cb1efac793f46371279e75a01c923edfa help                          # o guia
-npx -y github:goncalo-floro/easytp-sites#8fece86cb1efac793f46371279e75a01c923edfa example portfolio > site.json  # um ponto de partida
-npx -y github:goncalo-floro/easytp-sites#8fece86cb1efac793f46371279e75a01c923edfa new site.json --base astro     # html, react, vue ou astro
+npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 help                          # o guia
+npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 example portfolio > site.json  # um ponto de partida
+npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 new site.json --base astro     # html, react, vue ou astro
 ```
 
 Também dá para mudar só o aspeto: `style "O meu site" --font Letra.ttf --shuffle` copia a letra, escolhe cores e volta a escrever as páginas.
