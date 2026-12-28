@@ -41,8 +41,8 @@ O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://go
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#034e942fd818b828c3c6ea85e4673fa1ef0af577 help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#034e942fd818b828c3c6ea85e4673fa1ef0af577 new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#90b2eba5688767e5355b2311f893756647f17ea8 help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#90b2eba5688767e5355b2311f893756647f17ea8 new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.
@@ -57,7 +57,7 @@ Não tens onde correr comandos? Pede a uma IA que escreva esse ficheiro, com o g
 | **Inimigos** | Andar, voar, ficar parado ou perseguir, com ataques próprios. Qualquer um pode ser um **boss**, com barra de vida e fases |
 | **Projéteis** | Velocidade, ângulo, peso, ressaltos e o que fazem quando acertam |
 | **Mundo** | Objetos parados ou que se mexem, armadilhas que magoam, atordoam, prendem ou tornam lento, e cenários |
-| **Níveis** | Desenhar, percursos de inimigos e objetos, zonas com gravidade ou vento próprios, saídas para qualquer nível, e **pontos de controlo** |
+| **Níveis** | Desenhar, ou **tirar o nível de uma fotografia de um desenho teu**, percursos de inimigos e objetos, zonas com gravidade ou vento próprios, saídas para qualquer nível, e **pontos de controlo** |
 | **Ecrãs** | Menu, opções, controlos, pausa, vitória e derrota: arrastar, escrever, mudar cores e imagens |
 | **Partículas** | Poeira, brilhos, neve, vento... Muda-se a forma, as cores e o voo, e escolhe-se quando aparecem: ao saltar, ao acertar, no rasto de um projétil, num nível inteiro |
 | **Sons** | Os teus sons e músicas, em três faixas (botões, efeitos e música) que passam pela geral, cada uma com o seu volume |
