@@ -15,8 +15,8 @@
   },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
-    "ref": "32f6161f262a2b82415640d85f44905d07ef6e93",
-    "version": "0.2.0",
+    "ref": "ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd",
+    "version": "0.3.0",
     "name": {
       "pt": "Sites",
       "en": "Sites"

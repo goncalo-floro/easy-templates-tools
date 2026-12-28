@@ -24,11 +24,11 @@ function load(file, folders) {
     const problems = Model.problems(site).map(p => Explain(p, say)), media = {};
     if (!problems.length) {
         site.sizes = {};
-        for (const name of [...Model.media(site), ...(site.cover ? [site.cover] : [])]) {
+        for (const name of Model.files(site)) {
             const found = folders.map(f => path.join(f, name)).find(f => existsSync(f));
-            if (found) { media[name] = found; const size = /\.(mp4|webm)$/i.test(name) ? null : sizeOf(readFileSync(found)); if (size) site.sizes[name] = size; }
+            if (found) { media[name] = found; const size = /\.(mp4|webm|woff2?|ttf|otf)$/i.test(name) ? null : sizeOf(readFileSync(found)); if (size) site.sizes[name] = size; }
             else if (Object.hasOwn(Model.SIZES, name)) { site.sizes[name] = Model.SIZES[name]; media[name] = path.join(ROOT, 'ui', name); }
-            else problems.push(say(`Não encontro a imagem ${name}, ao lado de ${file}`, `Can't find the image ${name}, next to ${file}`));
+            else problems.push(say(`Não encontro ${/^images/.test(name) ? "a imagem " : ""}${name}, ao lado de ${file}`, `Can't find ${name}, next to ${file}`));
         }
     }
     if (problems.length) stop(problems.map(p => `${say('erro', 'error')}  ${p}`).join('\n'));
@@ -58,6 +58,7 @@ else if (command === 'example') {
     console.log(`OK: ${site.pages.length} ${say('páginas', 'pages')}, ${site.languages.join(', ')}`);
 } else if (command === 'new') {
     const folder = path.dirname(path.resolve(file ?? '.')), { site, media } = load(file, [folder, path.join(folder, '..', 'public')]), base = values.base ?? 'html';
+    if (!("sizes" in JSON.parse(readFileSync(file, 'utf8')))) Model.decorate(site); // escrito à mão ou por uma IA
     if (!Export.BASES.includes(base)) stop(say(`--base tem de ser ${Export.BASES.join(', ')}`, `--base must be ${Export.BASES.join(', ')}`));
     const main = site.languages[0], name = values.name ?? (typeof site.name === 'object' ? site.name[main] ?? Object.values(site.name)[0] : site.name), target = path.resolve(where ?? '.', name);
     if (/[<>:"/\\|?*\u0000-\u001f]|^\.|[. ]$/.test(name) || !name) stop(say(`“${name}” não serve para nome de uma pasta. Usa --name`, `“${name}” can't be a folder name. Use --name`));

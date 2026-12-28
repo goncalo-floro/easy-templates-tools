@@ -9,7 +9,7 @@ node site.mjs new site.json --base react        # html, react, vue ou astro. Cri
 node site.mjs update "O meu site"               # só em html: volta a escrever as páginas
 ```
 
-De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
+De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
 
 ## Exemplo
 
@@ -43,9 +43,11 @@ De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#32f6161f262
 |---|---|
 | `name`, `description`, `footer` | O nome, uma frase para o Google e para quem partilha, e o rodapé |
 | `look` | `estudio` (claro e calmo), `cartaz` (letras enormes), `jornal` (com serifa), `arcada` (jogo, escuro), `jardim` (redondo), `festa` (amarelo vivo) |
-| `style` | Só o que mudar no estilo: `accent`, `bg`, `ink` (`"#rrggbb"`), `heading` e `body` (`figtree`, `archivo`, `newsreader`, `bricolage`, `pixelify`, `system`), `radius` (0 a 40), `mode` (`auto`, `light`, `dark`) |
+| `style` | Só o que mudar no estilo: `accent`, `spark` (a segunda cor), `bg`, `tint` (o fundo suave), `ink` (`"#rrggbb"`), `dark` (as mesmas cinco, para o modo escuro: sem ele, calculam-se), `heading` e `body` (`figtree`, `archivo`, `newsreader`, `bricolage`, `pixelify`, `system`, ou uma de `fonts`), `radius` (0 a 40), `mode` (`auto`, `light`, `dark`) |
 | `address` | O endereço final, com `https://`. Serve para o Google juntar as línguas |
 | `cover` | A imagem que aparece quando alguém partilha. Precisa de `address`, e tem de ser PNG ou JPG |
+| `logo` | Uma imagem, como `images/logo.svg`, que aparece em vez do nome |
+| `fonts` | Letras tuas: `[{ "id": "minha", "name": "Minha", "file": "fonts/minha.woff2" }]`, em WOFF2, WOFF, TTF ou OTF, ao lado do `site.json` |
 | `counter` | Um nome só deste site, como `"pao-da-vila-7k2"`, liga o contador de visitas. Vazio, não há |
 | `pages` | `id` (o nome do ficheiro), `title`, `description` e `blocks`. A primeira é a entrada |
 
@@ -55,10 +57,10 @@ Todos aceitam `tone` (`plain`, `tint`, `strong`), `id` e, nos sites de uma pági
 
 | `type` | Campos |
 |---|---|
-| `hero` | `title`, `text`, `buttons` [`text`, `url`], `image`, `alt`, `layout` (`side`, `center`, `cover`) |
+| `hero` | `title`, `text`, `buttons` [`text`, `url`], `image`, `alt`, `art`, `layout` (`side`, `center`, `cover`) |
 | `text` | `title`, `text` |
-| `split` | `title`, `text`, `buttons` [`text`, `url`], `image`, `alt`, `layout` (`right`, `left`: o lado da imagem) |
-| `cards` | `title`, `text`, `items` [`title`, `text`, `image`, `alt`, `tags` separadas por vírgulas, `url`, `link`: o texto da ligação] |
+| `split` | `title`, `text`, `buttons` [`text`, `url`], `image`, `alt`, `art`, `layout` (`right`, `left`: o lado da imagem) |
+| `cards` | `title`, `text`, `items` [`title`, `text`, `image`, `alt`, `icon`, `tags` separadas por vírgulas, `url`, `link`: o texto da ligação] |
 | `gallery` | `title`, `items` [`image`, `alt`, `caption`] |
 | `video` | `title`, `url` (YouTube, Vimeo ou `videos/ficheiro.mp4`), `text` |
 | `timeline` | `title`, `items` [`when`, `title`, `text`] |
@@ -66,5 +68,7 @@ Todos aceitam `tone` (`plain`, `tint`, `strong`), `id` e, nos sites de uma pági
 | `quote` | `text`, `author` |
 | `faq` | `title`, `items` [`question`, `answer`] |
 | `contact` | `title`, `text`, `email`, `links` [`text`, `url`] |
+
+**Desenhos**, nas cores do site, para o que não tem imagem. `art` é um destes: `cafe`, `food`, `shop`, `tech`, `music`, `party`, `nature`, `home`, `travel`, `photo`, `book`, `sport`, `tools`, `shapes`, `game`. `icon` é um destes: `coffee`, `bread`, `food`, `cake`, `drink`, `leaf`, `sun`, `umbrella`, `clock`, `calendar`, `place`, `home`, `shop`, `bag`, `truck`, `money`, `gift`, `heart`, `star`, `spark`, `check`, `shield`, `bolt`, `people`, `chat`, `mail`, `phone`, `globe`, `code`, `chart`, `tools`, `design`, `camera`, `music`, `game`, `book`, `school`, `health`, `sport`, `car`, `paw`, `wifi`. Se não puseres nenhum, a ferramenta escolhe-os pelas palavras do site. Um texto vazio quer dizer que não se quer.
 
 As cores acertam-se sozinhas para o texto se ler sempre, por isso podes escolher qualquer uma. Não inventes testemunhos, números nem clientes: se não os tiveres, deixa o bloco de fora.

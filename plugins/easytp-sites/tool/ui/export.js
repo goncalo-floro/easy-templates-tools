@@ -4,7 +4,7 @@ globalThis.Export = (() => {
   const BASES = ["html", "react", "vue", "astro"];
   /** { caminho no projeto: texto, ou { part } para um ficheiro da ferramenta, ou { media } para um da pessoa }. */
   function build(site, base, styles) {
-    const { assets = {}, ...own } = site, files = {}, web = base === "html" ? "" : "public/", src = base === "html" ? "" : "src/", clean = { ...own, sizes: Object.fromEntries(Object.entries(site.sizes ?? {}).filter(([f]) => Model.media(site).includes(f))) };
+    const { assets = {}, ...own } = site, files = {}, web = base === "html" ? "" : "public/", src = base === "html" ? "" : "src/", clean = { ...own, sizes: Object.fromEntries(Object.entries(site.sizes ?? {}).filter(([f]) => Model.files(site).includes(f))) };
     files[`${src}site.json`] = JSON.stringify(clean, null, 2) + "\n";
     if (base === "html") {
       for (const { page, lang, file } of Core.allPages(site)) files[file] = Html.page(site, page, lang);
@@ -12,7 +12,7 @@ globalThis.Export = (() => {
     }
     for (const font of Core.fontFiles(site)) files[`${web}fonts/${font}`] = { part: `fonts/${font}` };
     if (Core.fontFiles(site).length) files[`${web}fonts/OFL.txt`] = { part: "fonts/OFL.txt" };
-    for (const file of [...new Set([...Model.media(site), ...(site.cover ? [site.cover] : [])])]) files[web + file] = Object.hasOwn(Model.SIZES, file) && !assets[file] ? { part: file } : { media: file };
+    for (const file of Model.files(site)) files[web + file] = Object.hasOwn(Model.SIZES, file) && !assets[file] ? { part: file } : { media: file };
     return files;
   }
   /** O que cada um é e o que a pessoa precisa: [nome, para quem, o que instalar]. say(pt, en) escolhe a língua. */
@@ -34,16 +34,16 @@ globalThis.Export = (() => {
 O conteúdo está todo em \`${site}\`: páginas, blocos, textos em cada língua, cores e letras. **Quase tudo se faz só aí.** O formato está no \`GUIDE.md\` de https://github.com/goncalo-floro/easytp-sites.
 
 \`\`\`bash
-npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 check ${site}   # diz o que está mal e o que falta traduzir
-${html ? "npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 update .            # volta a escrever as páginas a partir do site.json" : "npm run build                                                 # tem de acabar sem erros"}
+npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd check ${site}   # diz o que está mal e o que falta traduzir
+${html ? "npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd update .            # volta a escrever as páginas a partir do site.json" : "npm run build                                                 # tem de acabar sem erros"}
 \`\`\`
 `, `# Guide for working on this site with an AI
 
 All the content is in \`${site}\`: pages, blocks, texts in each language, colors and fonts. **Almost everything is done there.** The format is in \`GUIDE.md\` at https://github.com/goncalo-floro/easytp-sites.
 
 \`\`\`bash
-npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 check ${site}   # says what is wrong and what is not translated
-${html ? "npx -y github:goncalo-floro/easytp-sites#32f6161f262a2b82415640d85f44905d07ef6e93 update .            # writes the pages again from site.json" : "npm run build                                                 # must finish without errors"}
+npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd check ${site}   # says what is wrong and what is not translated
+${html ? "npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd update .            # writes the pages again from site.json" : "npm run build                                                 # must finish without errors"}
 \`\`\`
 `) + (html ? say("\nOs `.html` e o `styles.css` são escritos pelo `update`: não os mudes à mão. As imagens ficam em `images/`.\n", "\nThe `.html` files and `styles.css` are written by `update`: don't edit them by hand. Images go in `images/`.\n")
       : say(`
