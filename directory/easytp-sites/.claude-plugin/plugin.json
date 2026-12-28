@@ -1,7 +1,7 @@
 {
   "name": "easytp-sites",
-  "displayName": "Easytp Sites: Website & Portfolio Builder",
-  "version": "0.2.2",
+  "displayName": "Sites",
+  "version": "0.2.3",
   "description": "Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.",
   "author": {
     "name": "goncalo-floro",

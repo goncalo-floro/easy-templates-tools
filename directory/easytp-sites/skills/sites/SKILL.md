@@ -3,7 +3,7 @@ name: sites
 description: "Use when someone wants what this makes, new or changed later: Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages."
 ---
 
-# Easytp Sites: Website & Portfolio Builder
+# Sites
 
 Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.
 

@@ -45,7 +45,7 @@ Responde ao pedido com:
 
 As ferramentas do dono desta lista só precisam de `/aprovar` da primeira vez. Depois, cada release nova entra sozinha, em menos de uma hora, ou logo se carregares em **Run workflow** em [Próprias](https://github.com/goncalo-floro/easy-templates-tools/actions/workflows/proprias.yml).
 
-Os plugins do Claude escrevem-se sozinhos a partir da lista (`plugins.py` e `modelo/`). Não mudes `plugins/` nem `directory/` à mão. Em `directory/` está a versão só de texto, para o diretório público do Claude, que não aceita código: faz-se quando a ferramenta tem um `FORMAT.md`, com o formato do ficheiro, e o endereço do seu site em `homepage`, no `package.json`. Se mudares `modelo/texto/`, sobe o `TEXT` em `plugins.py`: é o que dá um número de versão novo no diretório. O nome e a descrição que lá aparecem estão em `modelo/texto/nomes.json`.
+Os plugins do Claude escrevem-se sozinhos a partir da lista (`plugins.py` e `modelo/`). Não mudes `plugins/` nem `directory/` à mão. Em `directory/` está a versão só de texto, para o diretório público do Claude, que não aceita código: faz-se quando a ferramenta tem um `FORMAT.md`, com o formato do ficheiro, e o endereço do seu site em `homepage`, no `package.json`. Se mudares `modelo/texto/`, sobe o `TEXT` em `plugins.py`: é o que dá um número de versão novo no diretório. A descrição que lá aparece está em `modelo/texto/descricoes.json`. O nome não se pode mudar depois de publicado.
 
 Só o dono deste repositório pode dar estas ordens. **Vê o código antes de aprovar:** a verificação confirma que a ferramenta funciona, não que é de confiança.
 

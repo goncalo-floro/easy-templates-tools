@@ -1,4 +1,4 @@
-# Easytp Platformer: 2D Game Maker for Claude
+# Platformer for Claude
 
 Make a 2D platform game without coding: levels, enemies and bosses. Export to Godot or Pygame, or play it on Windows, in browsers and on phones.
 

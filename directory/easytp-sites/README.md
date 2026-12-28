@@ -1,4 +1,4 @@
-# Easytp Sites: Website & Portfolio Builder for Claude
+# Sites for Claude
 
 Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.
 

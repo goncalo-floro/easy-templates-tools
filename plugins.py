@@ -31,7 +31,7 @@ def plain(text):
 
 
 # Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
-TEXT = 2
+TEXT = 3
 
 
 def numbered(version):
@@ -90,8 +90,8 @@ def build(tools):
     for folder in FOLDERS:
         shutil.rmtree(folder, ignore_errors=True)
     listed = []
-    # Como aparecem no diretório: com as palavras que as pessoas procuram. Sem nada aqui, ficam com o nome da ferramenta.
-    with open(os.path.join(HOME, "modelo", "texto", "nomes.json"), encoding="utf-8") as file:
+    # A descrição no diretório, com as palavras que as pessoas procuram. O nome não se muda: o diretório recusa um nome ou autor diferente do que já está no ar.
+    with open(os.path.join(HOME, "modelo", "texto", "descricoes.json"), encoding="utf-8") as file:
         shown = json.load(file)
     for tool_id, tool in sorted(tools.items()):
         if not tool.get("command"):
@@ -103,10 +103,10 @@ def build(tools):
             if folder == "directory" and not guide:
                 continue
             target = os.path.join(folder, plugin)
-            title, says = name, about
+            says = about
             if folder == "directory":
-                title, says = shown.get(tool_id, {}).get("name", name), shown.get(tool_id, {}).get("description", about)
-                values = {**values, "name": plain(title), "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
+                says = shown.get(tool_id, about)
+                values = {**values, "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
             for source, path in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
                 with open(os.path.join(HOME, models, source), encoding="utf-8") as file:
                     write(os.path.join(target, path), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], file.read()))
@@ -114,7 +114,7 @@ def build(tools):
                 os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
                 shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
             # A versão é a da ferramenta, para quem a tem saber que há uma nova.
-            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": title, "version": numbered(tool["version"]) if folder == "directory" else tool["version"], "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
+            write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": numbered(tool["version"]) if folder == "directory" else tool["version"], "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
         if guide:
             write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
