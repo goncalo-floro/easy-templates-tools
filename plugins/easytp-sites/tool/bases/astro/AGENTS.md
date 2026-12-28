@@ -3,8 +3,8 @@
 O conteúdo está todo em `src/site.json`: páginas, blocos, textos em cada língua, cores e letras. **Quase tudo se faz só aí.** O formato está no `GUIDE.md` de https://github.com/goncalo-floro/easytp-sites.
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 check src/site.json   # diz o que está mal e o que falta traduzir
-npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
+npx -y github:goncalo-floro/easytp-sites#9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8 check src/site.json   # diz o que está mal e o que falta traduzir
+npx -y github:goncalo-floro/easytp-sites#9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8 style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
 npm run build                                                 # tem de acabar sem erros
 ```
 

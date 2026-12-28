@@ -50,9 +50,9 @@ Em React, Vue e Astro, cada bloco é um componente e o conteúdo está todo em `
 O site inteiro é um ficheiro curto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 help                          # o guia
-npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 example portfolio > site.json  # um ponto de partida
-npx -y github:goncalo-floro/easytp-sites#4ed43ede95872adb84a9573267febaa7e0d622c3 new site.json --base astro     # html, react, vue ou astro
+npx -y github:goncalo-floro/easytp-sites#9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8 help                          # o guia
+npx -y github:goncalo-floro/easytp-sites#9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8 example portfolio > site.json  # um ponto de partida
+npx -y github:goncalo-floro/easytp-sites#9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8 new site.json --base astro     # html, react, vue ou astro
 ```
 
 Também dá para mudar só o aspeto: `style "O meu site" --font Letra.ttf --shuffle` copia a letra, escolhe cores e volta a escrever as páginas.
