@@ -1,6 +1,6 @@
 # Platformer for Claude
 
-Make a 2D platform game without coding: levels, enemies and bosses. Export to Godot or Pygame, or play it on Windows, in browsers and on phones.
+Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.
 
 Ask Claude for it in your own words. Claude writes one short file, and you open it in the free [editor](https://goncalo-floro.github.io/easytp-platformer/), where you see the result, change what you like and export the whole project. It is faster than having Claude write everything from scratch, and it uses far less of your usage.
 

@@ -31,7 +31,7 @@ def plain(text):
 
 
 # Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
-TEXT = 3
+TEXT = 4
 
 
 def numbered(version):
@@ -117,6 +117,10 @@ def build(tools):
             write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": plugin, "displayName": name, "version": numbered(tool["version"]) if folder == "directory" else tool["version"], "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{tool['repo']}", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", tool_id]}, ensure_ascii=False, indent=2) + "\n")
         if guide:
             write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
+            # O que já está publicado fica com os textos iguais: o diretório recusa sozinho uma versão que os mude, porque têm endereços.
+            frozen = os.path.join(HOME, "modelo", "publicado", tool_id)
+            if os.path.isdir(frozen):
+                shutil.copytree(frozen, os.path.join("directory", plugin), dirs_exist_ok=True)
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
     write(os.path.join(".claude-plugin", "marketplace.json"), json.dumps({"name": "easy-templates", "description": "Tools that start whole projects from one short file. Add only the ones you want.", "owner": {"name": "Gonçalo Floro"}, "plugins": listed}, ensure_ascii=False, indent=2) + "\n")
 
