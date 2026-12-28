@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "easytp-leveldesign",
+      "source": "./plugins/easytp-leveldesign",
+      "description": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
+    },
+    {
       "name": "easytp-platformer",
       "source": "./plugins/easytp-platformer",
       "description": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."

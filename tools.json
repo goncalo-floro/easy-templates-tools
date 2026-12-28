@@ -1,4 +1,18 @@
 {
+  "leveldesign": {
+    "repo": "goncalo-floro/easytp-leveldesign",
+    "ref": "8f8d4f0c46d1e821cc9e714425e3db5474a12c61",
+    "version": "0.1.0",
+    "name": {
+      "pt": "Level Design",
+      "en": "Level Design"
+    },
+    "description": {
+      "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
+      "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
+    },
+    "command": true
+  },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
     "ref": "034e942fd818b828c3c6ea85e4673fa1ef0af577",
