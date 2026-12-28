@@ -115,7 +115,13 @@ def build(tools):
                 values = {**values, "name": plain(name), "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
             for source, path in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
                 with open(os.path.join(HOME, models, source), encoding="utf-8") as file:
-                    write(os.path.join(target, path), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], file.read()))
+                    text = file.read()
+                # Uma ferramenta que não funciona com uma descrição em JSON traz os seus próprios passos.
+                own = os.path.join("plugins", plugin, "tool", "PLUGIN.md")
+                if folder == "plugins" and source == "SKILL.md" and os.path.isfile(own):
+                    with open(own, encoding="utf-8-sig") as file:
+                        text = text[:text.index("<<about>>")] + "<<about>>\n\n`TOOL` below stands for `node \"${CLAUDE_PLUGIN_ROOT}/tool/<<command>>\"`. It needs Node.js 20 or newer.\n\n" + file.read().replace("<<", "< <")
+                write(os.path.join(target, path), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], text))
             for source, path in (("LICENSE", "LICENSE"), ("icon.png", ".claude-plugin/icon.png")):
                 os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
                 shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
