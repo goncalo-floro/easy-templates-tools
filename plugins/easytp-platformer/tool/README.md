@@ -2,7 +2,7 @@
 
 Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que cria um jogo de plataformas já a funcionar, em Godot, em Pygame ou já pronto a jogar.
 
-### [▶ Abrir o Platformer](https://goncalo-floro.github.io/easytp-platformer/)
+### [▶ Abrir o Platformer](https://goncalo-floro.github.io/easytp-platformer/) · [Instalar no Claude](https://claude.ai/customize/plugins/id/35d8e358-7fca-4007-9054-a715f9166ed2%40anthropic-plugin-directory?via=directory)
 
 Fazes tudo numa interface e experimentas logo ali, com o jogo a sério. No fim ficas com um projeto teu, com o código em `src/` e as imagens e os sons em `assets/`, pronto para lhe acrescentares o que quiseres.
 
@@ -41,8 +41,8 @@ O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://go
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#17a84a61f375515604fc41d7351b98600c95986c help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#17a84a61f375515604fc41d7351b98600c95986c new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#034e942fd818b828c3c6ea85e4673fa1ef0af577 help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#034e942fd818b828c3c6ea85e4673fa1ef0af577 new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.

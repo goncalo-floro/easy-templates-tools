@@ -2,7 +2,7 @@
 
 Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que faz o teu site: escreves os textos, vês logo como fica, e levas um projeto pronto para o GitHub Pages.
 
-### [▶ Abrir o Sites](https://goncalo-floro.github.io/easytp-sites/)
+### [▶ Abrir o Sites](https://goncalo-floro.github.io/easytp-sites/) · [Instalar no Claude](https://claude.ai/customize/plugins/id/c4c1d2b2-914c-4527-be76-0c4a9a26fb6d%40anthropic-plugin-directory?via=directory)
 
 ![A interface, com o site ao lado](demo/interface.png)
 
@@ -18,6 +18,7 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 - **Contador de visitas**, se quiseres, sem precisar de conta.
 
 ![Os seis estilos](demo/estilos.png)
+![Baralhar as cores do site](demo/cores.png)
 
 ## Usar
 
@@ -47,9 +48,9 @@ Em React, Vue e Astro, cada bloco é um componente e o conteúdo está todo em `
 O site inteiro é um ficheiro curto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#06c155b37ab7d5b272a46147fc1da14a070d1763 help                          # o guia
-npx -y github:goncalo-floro/easytp-sites#06c155b37ab7d5b272a46147fc1da14a070d1763 example portfolio > site.json  # um ponto de partida
-npx -y github:goncalo-floro/easytp-sites#06c155b37ab7d5b272a46147fc1da14a070d1763 new site.json --base astro     # html, react, vue ou astro
+npx -y github:goncalo-floro/easytp-sites#af8c6a2849be799c0f92f8251ca3c9ecb0209b60 help                          # o guia
+npx -y github:goncalo-floro/easytp-sites#af8c6a2849be799c0f92f8251ca3c9ecb0209b60 example portfolio > site.json  # um ponto de partida
+npx -y github:goncalo-floro/easytp-sites#af8c6a2849be799c0f92f8251ca3c9ecb0209b60 new site.json --base astro     # html, react, vue ou astro
 ```
 
 Também dá para mudar só o aspeto: `style "O meu site" --font Letra.ttf --shuffle` copia a letra, escolhe cores e volta a escrever as páginas.
