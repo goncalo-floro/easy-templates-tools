@@ -1,0 +1,17 @@
+{
+  "name": "easytp-tests",
+  "displayName": "Site Tests",
+  "version": "0.1.104",
+  "description": "Test a website without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-tests",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "tests"
+  ]
+}

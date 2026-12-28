@@ -29,11 +29,11 @@
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "d6d54f69754adeb4c8ecda4e88c9461ed3a6748b",
-    "version": "0.1.0",
+    "ref": "7a76180ef3b4bee47967402d055ee349acce137d",
+    "version": "0.1.1",
     "name": {
       "pt": "Testes",
-      "en": "Tests"
+      "en": "Site Tests"
     },
     "description": {
       "pt": "Testa o teu site sozinho, a partir de uma lista curta, e diz em poucas linhas o que falhou.",

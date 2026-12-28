@@ -3,7 +3,7 @@ name: tests
 description: "Use when someone wants what this makes, new or changed later: Test your website by itself, from a short list, and hear what failed in a few lines."
 ---
 
-# Tests
+# Site Tests
 
 Test your website by itself, from a short list, and hear what failed in a few lines.
 
