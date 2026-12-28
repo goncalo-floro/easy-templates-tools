@@ -26,5 +26,19 @@
       "en": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
     },
     "command": true
+  },
+  "tests": {
+    "repo": "goncalo-floro/easytp-tests",
+    "ref": "d6d54f69754adeb4c8ecda4e88c9461ed3a6748b",
+    "version": "0.1.0",
+    "name": {
+      "pt": "Testes",
+      "en": "Tests"
+    },
+    "description": {
+      "pt": "Testa o teu site sozinho, a partir de uma lista curta, e diz em poucas linhas o que falhou.",
+      "en": "Test your website by itself, from a short list, and hear what failed in a few lines."
+    },
+    "command": true
   }
 }

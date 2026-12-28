@@ -1,0 +1,17 @@
+{
+  "name": "easytp-tests",
+  "displayName": "Tests",
+  "version": "0.1.0",
+  "description": "Test your website by itself, from a short list, and hear what failed in a few lines.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-tests",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "tests"
+  ]
+}

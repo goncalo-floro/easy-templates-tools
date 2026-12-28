@@ -14,6 +14,11 @@
       "name": "easytp-sites",
       "source": "./plugins/easytp-sites",
       "description": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
+    },
+    {
+      "name": "easytp-tests",
+      "source": "./plugins/easytp-tests",
+      "description": "Test your website by itself, from a short list, and hear what failed in a few lines."
     }
   ]
 }
