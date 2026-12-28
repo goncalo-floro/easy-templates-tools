@@ -1,11 +1,11 @@
 ---
 name: platformer
-description: "Use when someone wants what this makes, new or changed later: Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones."
+description: "Use when someone wants what this makes, new or changed later: Make a 2D platform game without coding: levels, enemies and bosses. Export to Godot or Pygame, or play it on Windows, in browsers and on phones."
 ---
 
-# Platformer
+# Easytp Platformer: 2D Game Maker
 
-Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.
+Make a 2D platform game without coding: levels, enemies and bosses. Export to Godot or Pygame, or play it on Windows, in browsers and on phones.
 
 You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-platformer/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
 

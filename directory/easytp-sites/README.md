@@ -1,6 +1,6 @@
-# Sites for Claude
+# Easytp Sites: Website & Portfolio Builder for Claude
 
-Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro.
+Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.
 
 Ask Claude for it in your own words. Claude writes one short file, and you open it in the free [editor](https://goncalo-floro.github.io/easytp-sites/), where you see the result, change what you like and export the whole project. It is faster than having Claude write everything from scratch, and it uses far less of your usage.
 

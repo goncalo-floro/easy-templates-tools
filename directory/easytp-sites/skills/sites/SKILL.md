@@ -1,11 +1,11 @@
 ---
 name: sites
-description: "Use when someone wants what this makes, new or changed later: Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
+description: "Use when someone wants what this makes, new or changed later: Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages."
 ---
 
-# Sites
+# Easytp Sites: Website & Portfolio Builder
 
-Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro.
+Build a website, portfolio, CV or landing page and publish it free on GitHub Pages. HTML, React, Vue or Astro, in several languages.
 
 You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-sites/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
 
