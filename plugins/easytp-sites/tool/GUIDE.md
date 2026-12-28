@@ -9,7 +9,30 @@ node site.mjs new site.json --base react        # html, react, vue ou astro. Cri
 node site.mjs update "O meu site"               # só em html: volta a escrever as páginas
 ```
 
-De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#ad67f26c65b861b8aaae55fe83ed6d446ffcd9bd` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
+De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#06c155b37ab7d5b272a46147fc1da14a070d1763` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
+
+## Mudar o aspeto
+
+Para dar uma letra, um logótipo ou cores ao site, não copies ficheiros nem mexas no JSON à mão. O `style` põe tudo no sítio, e num site em HTML volta a escrever as páginas. Serve para um `site.json` ou para a pasta de um projeto.
+
+```bash
+node site.mjs style "O meu site" --font "Letra.ttf" --logo logo.png    # copia e aplica
+node site.mjs style "O meu site" --shuffle --keep accent               # cores novas, menos a principal
+node site.mjs style "O meu site" --accent "#c2410c" --dark-bg "#1a1008" --save-theme tema.json
+node site.mjs style "O meu site" --colors-from foto.jpg                 # as cores de uma imagem
+node site.mjs colors foto.jpg                                          # só dizer quais são, para escolher
+node site.mjs style "Outro site" --theme tema.json                     # o mesmo aspeto noutro site
+```
+
+| | |
+|---|---|
+| `--font`, `--heading`, `--body` | Um ficheiro WOFF2, WOFF, TTF ou OTF, ou uma das que já vêm. `--font` muda as duas |
+| `--logo`, `--cover` | Uma imagem, ou um endereço `https://` |
+| `--accent`, `--spark`, `--bg`, `--tint`, `--ink` | As cores. Com `--dark-` antes, as do modo escuro |
+| `--palette 1` a `10`, `--shuffle`, `--keep` | Uma paleta pronta, ou cores ao acaso que ficam bem juntas |
+| `--colors-from` | Tira as cores de um PNG ou JPG e põe cada uma onde fica melhor. **Não abras a imagem para isto:** `colors` diz os códigos, e gasta muito menos |
+| `--look`, `--mode`, `--radius` | O estilo, claro ou escuro, e os cantos |
+| `--theme`, `--save-theme` | Usar ou guardar um tema num ficheiro |
 
 ## Exemplo
 

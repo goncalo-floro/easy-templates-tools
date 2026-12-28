@@ -1,26 +1,7 @@
 "use strict";
 // As cores: paletas prontas, baralhar, e os temas que a pessoa guarda.
 const Themes = (() => {
-  // accent, spark, bg, tint, ink
-  const PALETTES = [["#0f766e", "#f59e0b", "#f4f8f7", "#dcebe8", "#14302d"], ["#1d4ed8", "#f97316", "#f6f8fd", "#dfe7fb", "#152238"], ["#be185d", "#0ea5a4", "#fdf5f8", "#f8dfe9", "#3a1526"], ["#6d28d9", "#fbbf24", "#f8f6fd", "#e7defa", "#24163f"], ["#15803d", "#eab308", "#f5faf3", "#dceeda", "#17301d"], ["#b91c1c", "#1e3a5f", "#fbf7f7", "#f3dedd", "#2b1717"],
-    ["#0369a1", "#f43f5e", "#e8f4fb", "#cfe7f5", "#0f2b3d"], ["#111827", "#facc15", "#ffffff", "#eef0f3", "#111827"], ["#7c2d12", "#65a30d", "#f8efe2", "#ecdcc4", "#33190d"], ["#4338ca", "#fb7185", "#ffe9d6", "#ffd7b8", "#241c52"]];
-  const KEYS = ["accent", "spark", "bg", "tint", "ink"], pack = list => Object.fromEntries(KEYS.map((k, i) => [k, list[i]]));
-  /** Uma cor a partir de luz, força e tom (OKLCH). Baixa a força até caber no ecrã. */
-  function oklch(l, c, h) {
-    for (; ; c -= 0.01) {
-      const a = Math.max(0, c) * Math.cos(h * Math.PI / 180), b = Math.max(0, c) * Math.sin(h * Math.PI / 180), [x, y, z] = [l + 0.3963377774 * a + 0.2158037573 * b, l - 0.1055613458 * a - 0.0638541728 * b, l - 0.0894841775 * a - 1.291485548 * b].map(v => v ** 3);
-      const rgb = [4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z, -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z, -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z];
-      if (c <= 0 || rgb.every(v => v >= -0.001 && v <= 1.001)) return "#" + rgb.map(v => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055))).toString(16).padStart(2, "0")).join("");
-    }
-  }
-  const between = (a, b) => a + Math.random() * (b - a), any = list => list[Math.floor(Math.random() * list.length)];
-  /** Cores ao acaso que ficam bem juntas. Salta os tons entre o mostarda e o caqui, que em escuro ficam sujos: { accent, spark, bg, tint, ink, dark }. O que estiver em keep não muda. */
-  function shuffle(keep = {}) {
-    const spin = between(0, 305), hue = spin > 70 ? spin + 55 : spin, other = hue + any([150, 180, 210, 120, -120, 60, -60]), base = any([hue, hue, other]), strength = any([0.006, 0.014, 0.03, 0.075]);
-    const day = { accent: oklch(between(0.42, 0.56), between(0.12, 0.22), hue), spark: oklch(between(0.72, 0.84), between(0.12, 0.18), other), bg: oklch(strength > 0.05 ? 0.92 : 0.975, strength, base), tint: oklch(strength > 0.05 ? 0.86 : 0.93, strength + 0.025, base), ink: oklch(0.24, 0.045, hue) };
-    const night = { accent: oklch(0.8, 0.13, hue), spark: day.spark, bg: oklch(0.2, 0.035, base), tint: oklch(0.27, 0.045, base), ink: oklch(0.95, 0.012, base) };
-    return { ...day, ...Object.fromEntries(Object.entries(keep).filter(([k]) => k !== "dark")), dark: { ...night, ...keep.dark } };
-  }
+  const { PALETTES, KEYS, pack, shuffle } = Palette;
   const COLOR_NAMES = () => ({ accent: L("Principal", "Main"), spark: L("Segunda", "Second"), bg: L("Fundo", "Background"), tint: L("Fundo suave", "Soft background"), ink: L("Texto", "Text") });
   const swatches = colors => el("i", { className: "swatches" }, KEYS.map(k => { const s = el("b"); s.style.background = colors[k]; return s; }));
 
@@ -34,6 +15,20 @@ const Themes = (() => {
       code.addEventListener("input", () => { const v = `#${code.value.replace(/^#/, "")}`.toLowerCase(), full = /^#[0-9a-f]{3}$/.test(v) ? `#${[...v.slice(1)].map(x => x + x).join("")}` : v; if (/^#[0-9a-f]{6}$/.test(full)) { input.value = full; set(full); } });
       return el("div", { className: "color" }, input, el("span", {}, names[key]), code, button(locked.has(id) ? "🔒" : "🔓", () => { locked.has(id) ? locked.delete(id) : locked.add(id); change(true); }, "plain small", { "aria-pressed": undefined, title: locked.has(id) ? L("Presa: não muda ao baralhar", "Locked: doesn't change when shuffling") : L("Prender esta cor", "Lock this color"), "aria-label": `${L("Prender esta cor", "Lock this color")}: ${names[key]}${locked.has(id) ? " ✓" : ""}` }));
     }));
+  }
+  /** As cores de uma imagem: escolhe-se qual vai para cada sítio, ou nenhuma. */
+  async function fromPicture(done) {
+    const [picked] = await easytp.pick(PICTURES);
+    if (!picked) return;
+    const url = new URL(easytp.url(picked.file), document.baseURI).href, img = new Image(); img.crossOrigin = "anonymous"; img.src = url;
+    let found = [];
+    try { await img.decode(); const k = Math.min(1, 220 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k)), g = el("canvas", { width: w, height: h }).getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h); found = Palette.extract(g.getImageData(0, 0, w, h).data); } catch { /* fica sem cores */ }
+    if (!found.length) return notice(L("Não consegui tirar cores dessa imagem.", "I couldn't get colors from that picture."));
+    const best = Palette.arrange(found), chosen = { ...best }, names = COLOR_NAMES(), rows = el("div", { className: "stack" });
+    const draw = () => rows.replaceChildren(...KEYS.map(key => el("fieldset", { className: "from-picture" }, el("legend", {}, names[key]), [...found.map(f => f.color), ...(best[key] && !found.some(f => f.color === best[key]) ? [best[key]] : [])].map(color => { const b = button("", () => { chosen[key] = color; draw(); }, "", { "aria-label": `${names[key]}: ${color}`, title: color, "aria-pressed": String(chosen[key] === color) }); b.style.background = color; return b; }), button(L("Manter", "Keep"), () => { delete chosen[key]; draw(); }, "small", { "aria-label": `${names[key]}: ${L("Manter", "Keep")}`, "aria-pressed": String(!chosen[key]) }))));
+    const dialog = el("dialog", {}, el("form", { method: "dialog" }, el("h2", {}, L("Cores da imagem", "Colors from the picture")), el("img", { src: url, alt: "", className: "picture-colors" }), el("p", { className: "hint" }, L("Já estão onde ficam melhor. Troca as que quiseres.", "They're already where they look best. Change any you like.")), rows, el("div", { className: "bar" }, el("button", { value: "ok", className: "main" }, L("Usar estas cores", "Use these colors")), el("button", { value: "" }, L("Cancelar", "Cancel")))));
+    dialog.addEventListener("close", () => { dialog.remove(); if (dialog.returnValue === "ok" && Object.keys(chosen).length) done(chosen); });
+    draw(); document.body.append(dialog); dialog.showModal();
   }
   const locked = new Set();
   const kept = (site, set) => { const s = Core.styleOf(site), out = {}, now = Core.colors(s), night = Core.colors(s.dark); for (const id of set) id.startsWith("dark.") ? (out.dark ??= {})[id.slice(5)] = s.dark[id.slice(5)] ?? night[id.slice(5)] : out[id] = s[id] ?? now[id]; return out; };
@@ -72,7 +67,7 @@ const Themes = (() => {
     const show = () => { waiting = 0; const site = { ...draft, name: L("O teu site", "Your site"), pages: [{ id: "a", title: "a", blocks: [sample, cards("tint"), cards("strong")] }] }, s = Core.styleOf(site); if (s.mode !== "auto") night = s.mode === "dark"; frame.srcdoc = `<!DOCTYPE html><html data-look="${site.look}" data-theme="${night ? "dark" : "light"}"><head><meta charset="utf-8"><style>${Core.theme(site, new URL("fonts/", document.baseURI).href, urlOf)}\n${Preview.styles}\nbody{zoom:.62;pointer-events:none}</style></head><body>${Html.body(Core.view(site, "a", "pt"))}</body></html>`; };
     const draw = () => {
       const s = Core.styleOf(draft), y = box.scrollTop;
-      box.replaceChildren(el("div", { className: "bar" }, button(L("Baralhar cores", "Shuffle colors"), () => { setColors(draft.style, shuffle(kept(draft, mine))); draw(); }, "main"), s.mode === "auto" && [[false, L("Claro", "Light")], [true, L("Escuro", "Dark")]].map(([v, t]) => button(t, () => { night = v; draw(); }, "", { "aria-pressed": String(night === v) }))),
+      box.replaceChildren(el("div", { className: "bar" }, button(L("Baralhar cores", "Shuffle colors"), () => { setColors(draft.style, shuffle(kept(draft, mine))); draw(); }, "main"), button(L("Tirar de uma imagem", "Take from a picture"), () => fromPicture(colors => { delete draft.style.dark; Object.assign(draft.style, colors); draw(); })), s.mode === "auto" && [[false, L("Claro", "Light")], [true, L("Escuro", "Dark")]].map(([v, t]) => button(t, () => { night = v; draw(); }, "", { "aria-pressed": String(night === v) }))),
         colorFields(draft.style, draft, s.mode === "dark" || (s.mode === "auto" && night), mine, all => { waiting ||= requestAnimationFrame(show); if (all) draw(); }),
         Field.select(L("Forma", "Shape"), draft.look, Object.entries(LOOKS()), v => { const colors = Core.styleOf(draft); draft.style = { ...Object.fromEntries(KEYS.filter(k => colors[k]).map(k => [k, colors[k]])), dark: Object.fromEntries(KEYS.filter(k => colors.dark[k]).map(k => [k, colors.dark[k]])), mode: colors.mode }; draft.look = v; draw(); }),
         Field.chips(L("Claro ou escuro", "Light or dark"), s.mode, MODES(), v => { draft.style.mode = v; draw(); }),
@@ -100,7 +95,7 @@ const Themes = (() => {
     const site = Site(), style = Core.styleOf(site), own = site.style, night = style.mode === "dark" || (style.mode === "auto" && panel.night);
     const put = colors => { setColors(own, colors); touch(); refreshPanel(); };
     return [el("section", { className: "stack", id: "colors" }, el("h2", {}, L("Cores", "Colors")),
-      button(L("Baralhar cores", "Shuffle colors"), () => put(shuffle(kept(site, locked))), "main", { id: "shuffle" }),
+      button(L("Baralhar cores", "Shuffle colors"), () => put(shuffle(kept(site, locked))), "main", { id: "shuffle" }), button(L("Tirar de uma imagem", "Take from a picture"), () => fromPicture(colors => { delete own.dark; Object.assign(own, colors); touch(); refreshPanel(); }), "", { id: "picture-colors" }),
       el("div", { className: "palettes" }, PALETTES.map((p, i) => button(swatches(pack(p)), () => put(pack(p)), "", { "aria-label": `${L("Paleta", "Palette")} ${i + 1}`, "aria-pressed": String(KEYS.every(k => own[k] === pack(p)[k])) }))),
       style.mode === "auto" && el("div", { className: "bar" }, [[false, L("Modo claro", "Light mode")], [true, L("Modo escuro", "Dark mode")]].map(([v, text]) => button(text, () => { panel.night = v; Preview.theme(v); refreshPanel(); }, "small", { "aria-pressed": String(Boolean(panel.night) === v) }))),
       colorFields(own, site, night, locked, all => { touch(); if (all) refreshPanel(); }),
