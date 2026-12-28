@@ -1,11 +1,11 @@
 ---
 name: tests
-description: "Use when someone wants what this makes, new or changed later: Test a website without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine."
+description: "Use when someone wants what this makes, new or changed later: Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine."
 ---
 
-# Site Tests
+# Tests
 
-Test a website without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.
+Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.
 
 You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-tests/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
 

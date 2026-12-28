@@ -93,6 +93,9 @@ def build(tools):
     # A descrição no diretório, com as palavras que as pessoas procuram. O nome não se muda: o diretório recusa um nome ou autor diferente do que já está no ar.
     with open(os.path.join(HOME, "modelo", "texto", "descricoes.json"), encoding="utf-8") as file:
         shown = json.load(file)
+    # O nome no diretório, quando não é o da ferramenta. Escolhe-se antes do primeiro envio.
+    with open(os.path.join(HOME, "modelo", "texto", "nomes.json"), encoding="utf-8") as file:
+        named = json.load(file)
     for tool_id, tool in sorted(tools.items()):
         if not tool.get("command"):
             continue  # só se usa com o rato, por isso o Claude não a sabe usar
@@ -105,8 +108,8 @@ def build(tools):
             target = os.path.join(folder, plugin)
             says = about
             if folder == "directory":
-                says = shown.get(tool_id, about)
-                values = {**values, "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
+                says, name = shown.get(tool_id, about), named.get(tool_id, name)
+                values = {**values, "name": plain(name), "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
             for source, path in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
                 with open(os.path.join(HOME, models, source), encoding="utf-8") as file:
                     write(os.path.join(target, path), re.sub(r"<<(\w+)>>", lambda m: values[m[1]], file.read()))

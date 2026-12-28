@@ -1,6 +1,6 @@
-# Site Tests for Claude
+# Tests for Claude
 
-Test a website without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.
+Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.
 
 Ask Claude for it in your own words. Claude writes one short file, and you open it in the free [editor](https://goncalo-floro.github.io/easytp-tests/), where you see the result, change what you like and export the whole project. It is faster than having Claude write everything from scratch, and it uses far less of your usage.
 
