@@ -1,8 +1,8 @@
 {
   "name": "easytp-platformer",
   "displayName": "Platformer",
-  "version": "0.14.0",
-  "description": "Make your own platform game, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones.",
+  "version": "0.15.0",
+  "description": "Make your own platform game in 2D or 3D, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"
