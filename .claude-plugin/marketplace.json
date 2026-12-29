@@ -13,7 +13,7 @@
     {
       "name": "easytp-platformer",
       "source": "./plugins/easytp-platformer",
-      "description": "Make your own platform game in 2D or 3D, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones."
+      "description": "Make your own platform game in 2D or 3D, and export it to Godot or Pygame, or ready to play in browsers and on phones."
     },
     {
       "name": "easytp-sites",
