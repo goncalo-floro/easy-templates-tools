@@ -7,24 +7,31 @@ description: "Use when someone wants what this makes, new or changed later: Make
 
 Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro.
 
-This tool turns one short JSON file into a complete, tested project. Write only that file, not the project: everything else comes ready.
+`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/site.mjs"`. It needs Node.js 20 or newer.
 
-`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/site.mjs"`. It needs Node.js 20 or newer. The guide and the new projects may write it as `npx`: use `TOOL` instead, it is the same thing.
+This tool makes the whole website: the look, phones, dark mode, languages, visit counter, tests and publishing are already made, and tested on every release of the tool. Don't read the tool's code or the finished pages, and don't write tests for those things.
 
-## Steps
+## From a drawing or a photo
 
-1. `TOOL help` prints the format of the file. Read it once, instead of reading the tool's code.
-2. Write the file with only what differs from the example. Use what the person told you. Never invent testimonials, clients, prices or numbers: leave that part out, or ask.
-3. `TOOL check <file>` lists every mistake with where it is, and gives warnings. Fix the mistakes, and look at the warnings, because they usually point to a real problem.
-4. `TOOL new <file> [folder] --base <base>` makes the project. The help lists the bases. If the person didn't choose one, pick the simplest that does the job and say which.
-5. In the new project, read `AGENTS.md`, if there is one. It says where each thing is and how to test. Run that test.
+Don't open the picture, and don't read the help. One command reads the handwriting, turns each box into a block and makes the site:
+
+`TOOL new drawing.jpg FOLDER`
+
+It prints what each row of the drawing became, such as `hero: title + image + button`, and the new folder. A word it knows (menu, title, image, button, cards, gallery, text, video, numbers, quote, timeline, questions, contact, footer) says what goes there, and any other text is used as it is. If a box became the wrong thing, run it again with `--names "name in the drawing=gallery"`. Other options: `--name "Site name"` and `--base react`, `vue` or `astro`. `TOOL draw drawing.jpg site.json` writes only the description.
+
+The rest of the texts are placeholders. If the person already told you what to write, change them in the project's `site.json` and run `TOOL update FOLDER` (in React, Vue and Astro, changing `src/site.json` is enough). Otherwise say which ones are missing.
+
+## From an idea
+
+1. `TOOL help` prints the format of the file. Read it once.
+2. Write a `site.json` with only what differs from the example. Use what the person told you. Never invent testimonials, clients, prices or numbers: leave that part out, or ask.
+3. `TOOL check site.json` lists every mistake with where it is. Look at the warnings too.
+4. `TOOL new site.json FOLDER --base html` makes the project. The other bases are `react`, `vue` and `astro`. If the person didn't choose, use `html` and say so.
+5. In the new project, `node web-tests/run.mjs` opens every page and says in a few lines what is wrong. Run it once, when you finish.
 6. Tell the person how to open it, in one or two sentences.
 
 ## Changing it later
 
-Change the JSON file that is inside the project, not the files made from it, and follow `AGENTS.md`. Write code only for what the file can't describe.
+Change the `site.json` inside the project, not the pages made from it, and run `TOOL update FOLDER`. To change colors, fonts or the logo, use `TOOL style`, which is in the help. Write code only for what the file can't describe.
 
-## If something fails
-
-- **A base says it is missing files:** a few outputs need programs that are too big for a plugin. The message says where to get them. The other bases work.
-- **People who prefer the mouse:** the README at https://github.com/goncalo-floro/easytp-sites links to a visual editor, when the tool has one.
+People who prefer the mouse have a visual editor: the README at https://github.com/goncalo-floro/easytp-sites links to it. It also starts from a drawing.
