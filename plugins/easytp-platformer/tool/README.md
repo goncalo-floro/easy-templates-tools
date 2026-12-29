@@ -29,7 +29,7 @@ Ao começar escolhes um dos dois. São projetos à parte, e um não se transform
 ![O editor de níveis em 3D](demo/3d-editor.png)
 ![Um jogo em 3D](demo/3d-jogo.png)
 
-No **3D** anda-se para todos os lados, com a câmara atrás. Pinta-se a altura do chão, juntam-se **andares uns por cima dos outros** e põem-se as coisas em cima. O editor avisa do que estiver fora do alcance do boneco. As personagens são feitas de formas simples a que mudas as cores, ou usas os teus modelos `.glb`. Quem joga vira a câmara com o rato, com as teclas, com o comando ou com o dedo. No telemóvel aparece um analógico.
+No **3D** anda-se para todos os lados, com a câmara atrás. Pinta-se a altura do chão, juntam-se **andares uns por cima dos outros** e põem-se as coisas em cima. O editor avisa do que estiver fora do alcance do boneco. As personagens são feitas de formas simples a que mudas as cores, ou usas os teus modelos `.glb`. Quem joga vira a câmara com o botão direito do rato, com as teclas, com o comando ou com o dedo, e troca entre **primeira e terceira pessoa**. No telemóvel aparece um analógico.
 
 ## Exportar
 
@@ -52,8 +52,8 @@ O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://go
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#01effa7a01a1cb75426198f6ec15c1e9f8f9c794 help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#01effa7a01a1cb75426198f6ec15c1e9f8f9c794 new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#7bddfcaa912ce522ac2fe5158ee84b750e2bd8a7 help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#7bddfcaa912ce522ac2fe5158ee84b750e2bd8a7 new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md), e o do 3D em [RECIPE3D.md](RECIPE3D.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.
