@@ -15,9 +15,9 @@ globalThis.Model3D = (() => {
   const prop = (id, name, values) => ({ id, name, ...look("crate"), solid: true, breaks: false, moves: false, speed: 2.5, pause: .6, w: 1, h: 1, d: 1, ...values });
   const trap = (id, name, values) => ({ id, name, ...look("spikes"), damage: 1, launch: 0, moves: false, speed: 4, timeOn: 0, timeOff: 1.5, w: .9, h: .5, d: .9, ...values });
   const WORLDS = {
-    forest: { ground: "#72c24e", ground2: "#66b545", side: "#9a6540", deep: "#5e3d33", water: "#4fb7dd", skyTop: "#5db7e8", skyLow: "#cdf0ea", hills: "#5ba487", sun: "#fff3d6" },
-    desert: { ground: "#f0cd7c", ground2: "#e8c06a", side: "#cf8a4c", deep: "#8a4f3a", water: "#3fb8b0", skyTop: "#f29f63", skyLow: "#ffe9b8", hills: "#d98f5c", sun: "#ffe6b0" },
-    snow: { ground: "#f4f9ff", ground2: "#e3eefb", side: "#8fa6c9", deep: "#4f6187", water: "#6fc3ee", skyTop: "#7ea6de", skyLow: "#e9f3ff", hills: "#a9c0e2", sun: "#ffffff" }
+    forest: { ground: "#72c24e", ground2: "#66b545", side: "#9a6540", deep: "#5e3d33", water: "#4fb7dd", skyTop: "#5db7e8", skyLow: "#cdf0ea", hills: "#5ba487", sun: "#fff3d6", around: 0 },
+    desert: { ground: "#f0cd7c", ground2: "#e8c06a", side: "#cf8a4c", deep: "#8a4f3a", water: "#3fb8b0", skyTop: "#f29f63", skyLow: "#ffe9b8", hills: "#d98f5c", sun: "#ffe6b0", around: 2 },
+    snow: { ground: "#f4f9ff", ground2: "#e3eefb", side: "#8fa6c9", deep: "#4f6187", water: "#6fc3ee", skyTop: "#7ea6de", skyLow: "#e9f3ff", hills: "#a9c0e2", sun: "#ffffff", around: 1 }
   };
   const HEIGHTS = "0123456789abcdefghijklmnopqrstuvwxyz", heightOf = c => Math.max(0, HEIGHTS.indexOf(c ?? "."));
   // ---------- níveis ----------
@@ -112,21 +112,26 @@ globalThis.Model3D = (() => {
     const dx = b.x - a.x, dz = b.z - a.z, far = Math.hypot(dx, dz), dy = b.y - a.y, up = (launch || p.jump) + p.jump * .8 * p.extraJumps, most = far - .6;
     if (most > range(p, dy, launch)) return false;
     if ((cells.get(`${Math.round(b.x)},${Math.round(b.z)}`) ?? []).some(s => !s.from && s.lo > b.y + .1 && s.lo <= a.y + .3)) return false; // de cima não se cai para baixo de um andar
-    const g = 2 * p.jump / p.jumpTime ** 2; let roof = Infinity, hold = Infinity;
+    const g = 2 * p.jump / p.jumpTime ** 2; let roof = Infinity, hold = Infinity, wall = -Infinity;
     for (let k = 0, n = Math.max(1, Math.ceil(far * 3)); k <= n; k++) {
       const x = Math.round(a.x + dx * k / n), z = Math.round(a.z + dz * k / n), here = Math.hypot(x - a.x, z - a.z) < .6;
       for (const s of cells.get(`${x},${z}`) ?? []) {
         if (s.from && (s.from === a.ride || s.from === b.ride)) continue;
-        if (s.lo <= a.y + .3) { if (s.hi > Math.max(a.y + up - .4, b.y + .1)) return false; } // uma parede alta demais
+        if (s.lo <= a.y + .3) { if (s.hi > Math.max(a.y + up - .4, b.y + .1)) return false; wall = Math.max(wall, s.hi); } // uma parede alta demais
         else if (here || s.hi > b.y + .1) roof = Math.min(roof, s.lo); // um teto
         else hold = Math.min(hold, Math.max(0, far * k / n - .4)); // o andar para onde se vai: primeiro sobe-se, e só depois se entra
       }
     }
     if (hold < Infinity && far - hold - .4 > Math.sqrt(2 * (up - dy) / g) * p.speed * .75) return false;
     if (roof > a.y + up + BODY) return { hold };
-    const high = roof - a.y - BODY, v = Math.sqrt(2 * g * (launch || p.jump)); // bate com a cabeça e cai logo
-    if (high < .25 || dy > high - .3) return false;
-    return hold === Infinity && most <= ((v - Math.sqrt(Math.max(0, v * v - 2 * g * high))) / g + Math.sqrt(2 * (high - dy) / g)) * p.speed * .7 - p.speed ** 2 / 64 && { hold };
+    const high = roof - a.y - BODY, v = Math.sqrt(2 * g * (launch || p.jump)), rise = h => (v - Math.sqrt(Math.max(0, v * v - 2 * g * h))) / g; // bate com a cabeça e cai logo
+    if (high < .25 || dy > high - .3 || wall > Math.max(a.y + .1, a.y + high - .3)) return false; // nem se passa entre uma parede e o teto
+    if (hold < Infinity) { // sobe, com outro salto no ar se couber, e entra antes de voltar a descer
+      const one = launch || p.jump, twice = high > one && p.extraJumps > 0, top = twice ? Math.min(high, one + p.jump * .8) : Math.min(high, one), base = twice ? one : 0;
+      if (dy > top - .3 || most > (rise(base) + rise(top - base) + Math.sqrt(2 * (top - dy) / g)) * p.speed * .7) return false;
+      return far - hold - .4 <= (rise(top - base) - rise(Math.max(0, dy + .1 - base)) + Math.sqrt(2 * (top - dy) / g)) * p.speed * .45 && { hold };
+    }
+    return most <= (rise(high) + Math.sqrt(2 * (high - dy) / g)) * p.speed * .7 - p.speed ** 2 / 64 && { hold };
   }
   /** Corre o nível todo, a partir do começo, a andar sempre que dá e a saltar o menos possível. Devolve os sítios a que se chega; cada um diz de onde se veio (from). */
   function reach(model, l) {
@@ -175,6 +180,8 @@ globalThis.Model3D = (() => {
     const fresh = create(old.language ?? language), fill = (a, b) => { for (const key in b) if (!(key in a)) a[key] = b[key]; else if (b[key] && typeof b[key] === "object" && !Array.isArray(b[key]) && a[key] && typeof a[key] === "object" && key !== "assets" && key !== "colors") fill(a[key], b[key]); return a; };
     fill(old, fresh);
     for (const [key, make] of [["enemies", enemy], ["props", prop], ["traps", trap]]) for (const x of old[key]) fill(x, make(x.id, x.name, {}));
+    Figures.use(old.figures);
+    for (const w of old.worlds) w.around ??= WORLDS[w.id]?.around ?? 0;
     for (const l of old.levels) { l.floors ??= []; for (const o of l.objects) o.floor ??= 0; }
     return old;
   }

@@ -1,8 +1,8 @@
 {
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "7bddfcaa912ce522ac2fe5158ee84b750e2bd8a7",
-    "version": "0.17.0",
+    "ref": "166a202335f7f21b1e77f40b33e31754f0cbfd35",
+    "version": "1.0.0",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"

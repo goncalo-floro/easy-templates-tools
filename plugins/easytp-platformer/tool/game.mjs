@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpath
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { icon, readPng, readWav } from './cli/media.mjs';
 import { engine } from './cli/engine.mjs';
@@ -108,6 +109,15 @@ async function attempt(page, must) {
     (must ? console.log : console.error)(say('OK: abre, começa o nível 1 e o personagem anda.', 'OK: it opens, level 1 starts and the character moves.') + (must ? say(` Imagem: ${path.normalize(picture)}`, ` Picture: ${path.normalize(picture)}`) : ''));
 }
 
+/** Com o Godot instalado, abre o projeto e corre cada nível sozinho. */
+function runGodot(target) {
+    const run = (...args) => spawnSync(process.env.GODOT || 'godot', ['--headless', '--path', target, ...args], { encoding: 'utf8', timeout: 180000 });
+    if (run('--import').error) return; // sem Godot, não há como ver
+    const { stdout, stderr } = run('res://src/check.tscn'), bad = `${stdout}\n${stderr}`.split('\n').filter(l => /SCRIPT ERROR|Parse Error|Failed loading/.test(l));
+    if (bad.length || !/^OK/m.test(stdout)) stop(`${say('O Godot encontrou erros', 'Godot found mistakes')}:\n${bad.slice(0, 5).join('\n') || stdout.slice(-600)}`);
+    console.error(say('OK: o Godot abriu o projeto e correu os níveis todos, sem erros.', 'OK: Godot opened the project and ran every level, without mistakes.'));
+}
+
 /** Vai buscar o motor do browser, se faltar. */
 async function bring() {
     try { from = await engine(ROOT, TOOL.version, url => console.error(say(`A descarregar o motor do jogo, só desta vez (9 MB): ${url}`, `Downloading the game engine, just this once (9 MB): ${url}`))); } catch { stop(say('Não consegui descarregar o motor do jogo. Faz com --base godot ou pygame. Depois abre https://goncalo-floro.github.io/easytp-platformer/, escolhe “Abrir ou recomeçar”, abre o platformer.json do projeto e exporta “Já pronto a jogar”.', `Couldn't download the game engine. Use --base godot or pygame. Then open https://goncalo-floro.github.io/easytp-platformer/, choose “Open or start over”, open the project's platformer.json and export “Ready to play”.`)); }
@@ -117,7 +127,7 @@ async function main() {
     let { values, positionals: [command = 'help', file, where] } = parseArgs({ allowPositionals: true, options: { base: { type: 'string' }, for: { type: 'string' }, name: { type: 'string' }, names: { type: 'string', multiple: true }, cols: { type: 'string' }, 'no-tests': { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } });
     if (values.help || command === 'help') return console.log(readFileSync(path.join(ROOT, /^3d$/i.test(file ?? '') ? 'RECIPE3D.md' : 'RECIPE.md'), 'utf8'));
     if (command === 'draw') return sketch(file, where ?? 'recipe.json', values);
-    if (command === 'check') { const { model } = load(file); return console.log(`OK: ${model.levels.length} ${say('níveis', 'levels')}`); }
+    if (command === 'check') { const { model } = load(file); return console.log(`OK: ${model.levels.length} ${say('níveis', 'levels')}${model.kind === '3d' && model.levels.every(l => !Model3D.missed(model, l).length) ? say('. Chega-se a todas as moedas, pontos de controlo e saídas', '. Every coin, checkpoint and exit can be reached') : ''}`); }
     if (command === 'new') {
         const drawn = /\.(png|jpe?g)$/i.test(file ?? '');
         if (drawn) { const at = path.join(mkdtempSync(path.join(tmpdir(), 'jogo-')), 'recipe.json'); await sketch(file, at, values, true); file = at; }
@@ -139,6 +149,7 @@ async function main() {
         console.log(target);
         if (drawn) rmSync(path.dirname(file), { recursive: true, force: true });
         if (tests) await attempt(path.join(target, 'browser', 'index.html'));
+        if (/^godot/.test(base)) runGodot(target);
         return;
     }
     if (command === 'try') {
@@ -157,7 +168,7 @@ async function main() {
         const old = mark.generated.filter(f => !(f in made) && f !== 'export_presets.cfg' && !f.startsWith('build/') && /^(src|data|assets)\//.test(f) && !f.split('/').includes('..'));
         for (const name of old) rmSync(path.join(target, name), { force: true });
         write(target, { ...made, '.easytp.json': Buffer.from(JSON.stringify({ ...mark, generated: [...new Set([...mark.generated.filter(f => !old.includes(f)), ...Object.keys(made)])] }, null, 2) + '\n') });
-        return console.log(`${target}: ${Object.keys(made).length} ${say('ficheiros escritos', 'files written')}, ${old.length} ${say('apagados', 'deleted')}`), mark.base === 'ready' && mark.options.web ? attempt(path.join(target, 'browser', 'index.html')) : undefined;
+        return console.log(`${target}: ${Object.keys(made).length} ${say('ficheiros escritos', 'files written')}, ${old.length} ${say('apagados', 'deleted')}`), mark.base === 'ready' && mark.options.web ? attempt(path.join(target, 'browser', 'index.html')) : /^godot/.test(mark.base) ? runGodot(target) : undefined;
     }
     stop(say(`Não conheço “${command}”. Há draw, new, try, update, check e help.`, `Unknown “${command}”. There are draw, new, try, update, check and help.`));
 }
