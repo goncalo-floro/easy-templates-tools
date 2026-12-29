@@ -1,13 +1,13 @@
 ---
-name: leveldesign
+name: scribble
 description: "Use when someone wants what this makes, new or changed later: Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
 ---
 
-# Level Design
+# Scribble
 
 Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map.
 
-`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/leveldesign.mjs"`. It needs Node.js 20 or newer.
+`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/scribble.mjs"`. It needs Node.js 20 or newer.
 
 This tool turns a drawing into words. Don't open the picture: the tool looks at it for you, reads the handwriting, and answers in a few lines.
 

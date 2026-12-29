@@ -1,18 +1,4 @@
 {
-  "leveldesign": {
-    "repo": "goncalo-floro/easytp-leveldesign",
-    "ref": "11906ee1b783f8272c06076bc1e25349c554db15",
-    "version": "0.1.2",
-    "name": {
-      "pt": "Level Design",
-      "en": "Level Design"
-    },
-    "description": {
-      "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
-      "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
-    },
-    "command": true
-  },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
     "ref": "7bddfcaa912ce522ac2fe5158ee84b750e2bd8a7",
@@ -24,6 +10,20 @@
     "description": {
       "pt": "Faz o teu jogo de plataformas em 2D ou em 3D, e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
       "en": "Make your own platform game in 2D or 3D, and export it to Godot or Pygame, or ready to play in browsers and on phones."
+    },
+    "command": true
+  },
+  "scribble": {
+    "repo": "goncalo-floro/easytp-scribble",
+    "ref": "6dbeed7ded6d04f763b221aa0c8f82e03c102cf1",
+    "version": "0.2.0",
+    "name": {
+      "pt": "Rabisco",
+      "en": "Scribble"
+    },
+    "description": {
+      "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
+      "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
     },
     "command": true
   },

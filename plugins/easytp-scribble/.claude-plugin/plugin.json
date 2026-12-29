@@ -1,17 +1,17 @@
 {
-  "name": "easytp-leveldesign",
-  "displayName": "Level Design",
-  "version": "0.1.2",
+  "name": "easytp-scribble",
+  "displayName": "Scribble",
+  "version": "0.2.0",
   "description": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"
   },
-  "homepage": "https://github.com/goncalo-floro/easytp-leveldesign",
+  "homepage": "https://github.com/goncalo-floro/easytp-scribble",
   "repository": "https://github.com/goncalo-floro/easy-templates-tools",
   "license": "MIT",
   "keywords": [
     "easy-templates",
-    "leveldesign"
+    "scribble"
   ]
 }
