@@ -1,7 +1,7 @@
 {
   "name": "easytp-tests",
   "displayName": "Tests",
-  "version": "0.2.5",
+  "version": "0.2.105",
   "description": "Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.",
   "author": {
     "name": "goncalo-floro",

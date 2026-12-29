@@ -7,24 +7,30 @@ description: "Use when someone wants what this makes, new or changed later: Make
 
 Make your own platform game, even from a photo of a drawing, and export it to Godot or Pygame, or ready to play in browsers and on phones.
 
-This tool turns one short JSON file into a complete, tested project. Write only that file, not the project: everything else comes ready.
+`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/game.mjs"`. It needs Node.js 20 or newer.
 
-`TOOL` below stands for `node "${CLAUDE_PLUGIN_ROOT}/tool/game.mjs"`. It needs Node.js 20 or newer. The guide and the new projects may write it as `npx`: use `TOOL` instead, it is the same thing.
+This tool makes complete platform games. The menu, keys, phone buttons, coins, lives, enemies that hurt and can be stomped, falling, and winning at the exit are already made, and tested on every release of the tool. Don't read the tool's code or the finished project, and don't write tests for those things.
 
-## Steps
+## From a drawing or a photo
 
-1. `TOOL help` prints the format of the file. Read it once, instead of reading the tool's code.
-2. Write the file with only what differs from the example. Use what the person told you. Never invent testimonials, clients, prices or numbers: leave that part out, or ask.
-3. `TOOL check <file>` lists every mistake with where it is, and gives warnings. Fix the mistakes, and look at the warnings, because they usually point to a real problem.
-4. `TOOL new <file> [folder] --base <base>` makes the project. The help lists the bases. If the person didn't choose one, pick the simplest that does the job and say which.
-5. In the new project, read `AGENTS.md`, if there is one. It says where each thing is and how to test. Run that test.
-6. Tell the person how to open it, in one or two sentences.
+Don't open the picture, and don't read the help. One command reads the handwriting, builds the level, checks that it can be finished, makes the game and tries it:
+
+`TOOL new drawing.jpg FOLDER --base ready`
+
+It prints the map, how many coins and enemies there are, the new folder and `OK`. That is the whole job, also when you were asked to confirm that it works: it already did. Don't play the game yourself or take pictures of it. Tell the person to open `browser/index.html`. Only if it warns that it doesn't know a thing, run it again with `--names "red circle=enemy"`. Other options: `--name "Game name"`, and `--base godot` or `--base pygame` for a project to keep programming.
+
+To move something, change the letters of the `map` in the project's `recipe.json` and run `TOOL update recipe.json FOLDER`: `.` empty, `#` ground, `=` platform, `P` start, `F` exit, `o` coin, `w` enemy that walks, `f` enemy that flies, `^` spikes. In the same file, `"player": { "health": 1 }` makes any fall the end of the game.
+
+## From an idea
+
+1. `TOOL help` prints the format of the file. Read it once.
+2. Write a `recipe.json` with only what differs from the example.
+3. `TOOL check recipe.json` lists every mistake with where it is. Look at the warnings too: they usually point to a real problem.
+4. `TOOL new recipe.json FOLDER --base ready` makes the game, ready to play in a browser, and tries it. The other bases are `godot` and `pygame`. If the person didn't choose, use `ready` and say so.
+5. Tell the person how to open it, in one or two sentences.
 
 ## Changing it later
 
-Change the JSON file that is inside the project, not the files made from it, and follow `AGENTS.md`. Write code only for what the file can't describe.
+Change the `recipe.json` that is in the project, or the one you wrote, and run `TOOL update recipe.json FOLDER`. Read the help first if you haven't. Write code only for what the file can't describe, and only in Godot or Pygame projects.
 
-## If something fails
-
-- **A base says it is missing files:** a few outputs need programs that are too big for a plugin. The message says where to get them. The other bases work.
-- **People who prefer the mouse:** the README at https://github.com/goncalo-floro/easytp-platformer links to a visual editor, when the tool has one.
+People who prefer the mouse have a visual editor: the README at https://github.com/goncalo-floro/easytp-platformer links to it.

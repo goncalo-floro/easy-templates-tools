@@ -1,8 +1,8 @@
 {
   "leveldesign": {
     "repo": "goncalo-floro/easytp-leveldesign",
-    "ref": "d5ce2963106c9e91b581cf333d55917d61ad3462",
-    "version": "0.1.1",
+    "ref": "11906ee1b783f8272c06076bc1e25349c554db15",
+    "version": "0.1.2",
     "name": {
       "pt": "Level Design",
       "en": "Level Design"
@@ -15,8 +15,8 @@
   },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "cf160b377f524a9ed2f4dbaab9435dce23c4ef06",
-    "version": "0.13.1",
+    "ref": "3a57673641fc3888f6fdde499924db79f8164499",
+    "version": "0.14.0",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
@@ -29,8 +29,8 @@
   },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
-    "ref": "9e4495198f4ca8329b2b19d4cc3a335e5d5c9df8",
-    "version": "0.7.1",
+    "ref": "c73185156afdd4ed76422604eecfe308cb8642b8",
+    "version": "0.8.0",
     "name": {
       "pt": "Sites",
       "en": "Sites"
@@ -43,8 +43,8 @@
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "b42130177b4c5492de8541788c233208fb3a6ec0",
-    "version": "0.2.0",
+    "ref": "7b01ec38e419249121c04d26d2966435240669af",
+    "version": "0.2.1",
     "name": {
       "pt": "Testes",
       "en": "Tests"
