@@ -43,8 +43,8 @@
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "58a1983579018a4d703993f6a66c3f079d06c531",
-    "version": "0.1.2",
+    "ref": "b42130177b4c5492de8541788c233208fb3a6ec0",
+    "version": "0.2.0",
     "name": {
       "pt": "Testes",
       "en": "Tests"
