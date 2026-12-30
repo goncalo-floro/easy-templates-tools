@@ -39,7 +39,7 @@ ${me} short f.log shortens a log (or whatever comes through |)
 
 function load() {
   const file = path.join(HERE, "tests.json"); let list;
-  try { list = JSON.parse(readFileSync(file, "utf8")); } catch (e) { stop(`tests.json: ${e.message}`); }
+  try { list = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, "")); } catch (e) { stop(`tests.json: ${e.message}`); }
   if (["pt", "en"].includes(list?.speak)) speak = list.speak;
   const wrong = Grammar.problems(list); if (wrong.length) stop(wrong.map(p => Grammar.explain(p, say)).join("\n"));
   return { ...list, ...(list.tests && { tests: list.tests.flatMap(Grammar.expand) }) };
@@ -117,11 +117,14 @@ async function main() {
       const at = `/${file.replace(/(^|\/)index\.html$/, "$1")}`; if (!/\.html?$/.test(file) || !checks.length) return false; const one = { url: to, list: { skip: [], pages: [] }, checks, options, safe: true }; return (await visit(browser, at, one)).found.some(p => !(list.ignore ?? []).some(i => PROBLEM[p.code]?.(p).includes(i))); } });
     await browser.close(); close(); console.log([...r.missed.slice(0, 12).map(c => `${say("NINGUÉM NOTOU", "NOBODY NOTICED")} ${c.file}: ${c.was}  →  ${c.now}`), ...(r.missed.length > 12 ? [`+${r.missed.length - 12}`] : []), say(`${r.done - r.missed.length} de ${r.done} estragos notados (de ${r.all} possíveis), ${Math.round((Date.now() - START) / 1000)} s`, `${r.done - r.missed.length} of ${r.done} breakages noticed (of ${r.all} possible), ${Math.round((Date.now() - START) / 1000)} s`)].join("\n")); return;
   }
-  const browsers = full ? list.browsers ?? Grammar.BROWSERS : [only ?? list.browsers?.[0] ?? "chromium"], workers = Math.max(2, Math.min(8, availableParallelism() * 2)), failed = new Map(), shaky = new Map(), found = new Map(), states = new Set(), met = [], patience = site.folder ? 3000 : 5000; let ran = 0, old = 0, pages = 0, many = false;
+  const browsers = full ? list.browsers ?? Grammar.BROWSERS : [only ?? list.browsers?.[0] ?? "chromium"], workers = Math.max(2, Math.min(8, availableParallelism() * 2)), failed = new Map(), shaky = new Map(), found = new Map(), states = new Set(), met = [], patience = process.env.CI ? 10000 : site.folder ? 3000 : 5000; // no GitHub, os primeiros cliques de um browser podem demorar segundos: esperar mais só custa quando há mesmo um erro
+  let ran = 0, old = 0, pages = 0, many = false;
   const seenIn = new Map(), tellAt = (text, at, name) => { if (!found.has(text)) { found.set(text, new Set()); seenIn.set(text, new Set()); } found.get(text).add(at); seenIn.get(text).add(name); };
   for (const name of browsers) {
     let browser; try { browser = await launch(kit, name); } catch (e) { close(); stop(e.message.split("\n").slice(0, 3).join("\n")); }
     const queue = tests.filter(t => !t.browsers || t.browsers.includes(name));
+    // numa máquina fria, a primeira página que um browser desenha demora segundos (sobretudo no Safari): isso não conta como falha
+    if (queue.length && (process.env.CI || name !== "chromium")) { const ctx = await context(browser, options), page = await ctx.newPage(); await page.goto(url, { timeout: 20000 }).then(() => page.screenshot({ timeout: 20000 })).catch(() => { /* se houver mesmo um problema, os testes dizem qual */ }); await ctx.close(); }
     await Promise.all(Array.from({ length: workers }, async () => { const desk = {}; for (let test; test = queue.shift();) {
       const key = `${name} ${test.name}`, def = JSON.stringify(test.do); if (!words && await same(key, def)) { old++; continue; }
       const shots = path.join(RESULTS, "shots", `${test.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 40)}-${name}.jpg`), o = { url, options, Grammar, folder: HERE, say, patience }; ran++;
