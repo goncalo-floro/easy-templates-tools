@@ -109,7 +109,8 @@ def verify(body, approved):
 
 
 def entry(repo, ref, tool, raw):
-    return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", ""), "command": raw["command"]}
+    return {"repo": repo, "ref": ref, "version": tool["version"], "name": raw["name"], "description": raw.get("description", ""), "command": raw["command"],
+            "can": raw.get("can", []), "commands": {k: c["about"] for k, c in raw.get("commands", {}).items()}}
 
 
 def approve_own(repo, owner, approved):

@@ -3,7 +3,8 @@
 As ferramentas aceites para o [Easy Templates](https://github.com/goncalo-floro/easy_templates). Aparecem na app, em **Ferramentas**, e no terminal:
 
 ```bash
-easytp tools                # mostra as que há
+easytp tools                # mostra as que há, o que fazem e em que estado estão
+easytp help topdown         # tudo sobre uma
 easytp install platformer   # instala uma
 ```
 
@@ -27,7 +28,7 @@ A seguir pede o que queres por palavras tuas. O Claude só descarrega uma ferram
 ## O que é preciso para ser aceite
 
 - Criar um projeto que abre e funciona.
-- Para ser também um plugin do Claude, ter um comando em Node, no `bin` do `package.json`, com `help`, `check` e `new`. É opcional.
+- Para ser também um plugin do Claude, ter um comando em Node, no `bin` do `package.json`, com `help`, `check` e `new`. É opcional. Se também os descreveres em `commands`, no `tool.json`, as pessoas usam-nos com `easytp nome check`: por isso o código tem de se poder ler.
 - Imagens, sons e letras que possas partilhar.
 - Não ter programas já compilados, como `.exe` ou `.dll`.
 
