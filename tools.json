@@ -57,8 +57,8 @@
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "ee0a64351b471aeb162ce223d0e7ef8a40e013ec",
-    "version": "0.2.3",
+    "ref": "f8a6ba051d229b0e2249e8cb3fc7b89999995f41",
+    "version": "0.3.0",
     "name": {
       "pt": "Testes",
       "en": "Tests"
@@ -71,8 +71,8 @@
   },
   "topdown": {
     "repo": "goncalo-floro/easytp-topdown",
-    "ref": "6396083d6d1ceb6fb6631bd18bfb7b14e2d00dd4",
-    "version": "0.2.0",
+    "ref": "7bee95f847b197eb7c458055f10211f47fda553a",
+    "version": "0.3.0",
     "name": {
       "pt": "Top-Down",
       "en": "Top-Down"

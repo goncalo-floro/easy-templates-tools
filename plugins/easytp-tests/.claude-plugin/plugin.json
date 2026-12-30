@@ -1,7 +1,7 @@
 {
   "name": "easytp-tests",
   "displayName": "Tests",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Test your website by itself, from a short list, and hear what failed in a few lines.",
   "author": {
     "name": "goncalo-floro",
