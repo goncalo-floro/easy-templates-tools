@@ -52,8 +52,8 @@ O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://go
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#8c1a07e58f55cd00105030c88e912382d70b5aaf help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#8c1a07e58f55cd00105030c88e912382d70b5aaf new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#b265056982906fd15665ef36220356f82135194d help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#b265056982906fd15665ef36220356f82135194d new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md), e o do 3D em [RECIPE3D.md](RECIPE3D.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.

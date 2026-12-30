@@ -1,8 +1,8 @@
 {
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "8c1a07e58f55cd00105030c88e912382d70b5aaf",
-    "version": "1.0.1",
+    "ref": "b265056982906fd15665ef36220356f82135194d",
+    "version": "1.0.2",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
@@ -29,8 +29,8 @@
   },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
-    "ref": "ccb7bc6e18944956d521e6ba11058b1c743e0b8d",
-    "version": "0.10.0",
+    "ref": "b9ce992a5e016b4281ccec4d8c4d63720f67fbba",
+    "version": "0.10.1",
     "name": {
       "pt": "Sites",
       "en": "Sites"

@@ -40,18 +40,18 @@ globalThis.Export = (() => {
 O conteúdo está todo em \`${site}\`: páginas, blocos, textos em cada língua, cores e letras. **Quase tudo se faz só aí.** O formato está no \`GUIDE.md\` de https://github.com/goncalo-floro/easytp-sites.
 
 \`\`\`bash
-npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d check ${site}   # diz o que está mal e o que falta traduzir
-npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
-${html ? "npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d update .            # volta a escrever as páginas a partir do site.json" : "npm run build                                                 # tem de acabar sem erros"}
+npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba check ${site}   # diz o que está mal e o que falta traduzir
+npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
+${html ? "npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba update .            # volta a escrever as páginas a partir do site.json" : "npm run build                                                 # tem de acabar sem erros"}
 \`\`\`
 `, `# Guide for working on this site with an AI
 
 All the content is in \`${site}\`: pages, blocks, texts in each language, colors and fonts. **Almost everything is done there.** The format is in \`GUIDE.md\` at https://github.com/goncalo-floro/easytp-sites.
 
 \`\`\`bash
-npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d check ${site}   # says what is wrong and what is not translated
-npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d style . --font Font.ttf --shuffle     # font, logo, colors and themes: see help
-${html ? "npx -y github:goncalo-floro/easytp-sites#ccb7bc6e18944956d521e6ba11058b1c743e0b8d update .            # writes the pages again from site.json" : "npm run build                                                 # must finish without errors"}
+npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba check ${site}   # says what is wrong and what is not translated
+npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba style . --font Font.ttf --shuffle     # font, logo, colors and themes: see help
+${html ? "npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba update .            # writes the pages again from site.json" : "npm run build                                                 # must finish without errors"}
 \`\`\`
 `) + (html ? say("\nOs `.html` e o `styles.css` são escritos pelo `update`: não os mudes à mão. As imagens ficam em `images/`.\n", "\nThe `.html` files and `styles.css` are written by `update`: don't edit them by hand. Images go in `images/`.\n")
       : say(`
