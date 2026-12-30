@@ -3,9 +3,9 @@
 O conteúdo está todo em `site.json`: páginas, blocos, textos em cada língua, cores e letras. **Quase tudo se faz só aí.** O formato está no `GUIDE.md` de https://github.com/goncalo-floro/easytp-sites.
 
 ```bash
-npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba check site.json   # diz o que está mal e o que falta traduzir
-npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
-npx -y github:goncalo-floro/easytp-sites#b9ce992a5e016b4281ccec4d8c4d63720f67fbba update .            # volta a escrever as páginas a partir do site.json
+npx -y github:goncalo-floro/easytp-sites#8797f8ddeb8064900c6286488443b35c03bfca00 check site.json   # diz o que está mal e o que falta traduzir
+npx -y github:goncalo-floro/easytp-sites#8797f8ddeb8064900c6286488443b35c03bfca00 style . --font Letra.ttf --shuffle   # letra, logótipo, cores e temas: ver o help
+npx -y github:goncalo-floro/easytp-sites#8797f8ddeb8064900c6286488443b35c03bfca00 update .            # volta a escrever as páginas a partir do site.json
 ```
 
 Os `.html` e o `styles.css` são escritos pelo `update`: não os mudes à mão. As imagens ficam em `images/`.

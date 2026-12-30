@@ -1,8 +1,8 @@
 {
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "b265056982906fd15665ef36220356f82135194d",
-    "version": "1.0.2",
+    "ref": "f8464c937c1dc4b133b7344f168a64f1a8b64282",
+    "version": "1.1.0",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
@@ -15,8 +15,8 @@
   },
   "scribble": {
     "repo": "goncalo-floro/easytp-scribble",
-    "ref": "6ac599f244716e8f072f84124a2552d71a57d7b7",
-    "version": "0.4.1",
+    "ref": "a9e805c4720f394a16956efb91d35b0042fcc3b8",
+    "version": "0.5.0",
     "name": {
       "pt": "Rabisco",
       "en": "Scribble"
@@ -29,8 +29,8 @@
   },
   "showcase": {
     "repo": "goncalo-floro/easytp-showcase",
-    "ref": "5fd5f02aa0e7f4cfefd3dadc2bdc0d6daaa26058",
-    "version": "0.1.1",
+    "ref": "c37ed93808db0db347091d80bbd731fc4a1542e3",
+    "version": "0.2.0",
     "name": {
       "pt": "Montra",
       "en": "Showcase"
@@ -43,8 +43,8 @@
   },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
-    "ref": "b9ce992a5e016b4281ccec4d8c4d63720f67fbba",
-    "version": "0.10.1",
+    "ref": "8797f8ddeb8064900c6286488443b35c03bfca00",
+    "version": "0.11.0",
     "name": {
       "pt": "Sites",
       "en": "Sites"
@@ -71,8 +71,8 @@
   },
   "topdown": {
     "repo": "goncalo-floro/easytp-topdown",
-    "ref": "f5fa73a3870562b1c43aa27b90141ea82aeb505c",
-    "version": "0.1.1",
+    "ref": "6396083d6d1ceb6fb6631bd18bfb7b14e2d00dd4",
+    "version": "0.2.0",
     "name": {
       "pt": "Top-Down",
       "en": "Top-Down"

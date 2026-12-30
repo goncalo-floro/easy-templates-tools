@@ -47,13 +47,15 @@ O jogo é o mesmo em todos: saltos, golpes, inimigos e armadilhas funcionam da m
 
 O `.exe` já feito e os ficheiros `.bat` do Pygame só vêm no [site](https://goncalo-floro.github.io/easytp-platformer/). A versão que se instala no Easy Templates não os traz, porque a lista de ferramentas não aceita programas.
 
+Para o mostrares, o Exportar também leva imagens para a [Montra](https://github.com/goncalo-floro/easytp-showcase), que faz as capas, o vídeo e os textos.
+
 ## Fazer um jogo com uma IA, ou só com texto
 
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#b265056982906fd15665ef36220356f82135194d help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#b265056982906fd15665ef36220356f82135194d new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#f8464c937c1dc4b133b7344f168a64f1a8b64282 help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#f8464c937c1dc4b133b7344f168a64f1a8b64282 new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md), e o do 3D em [RECIPE3D.md](RECIPE3D.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.
