@@ -27,6 +27,20 @@
     },
     "command": true
   },
+  "showcase": {
+    "repo": "goncalo-floro/easytp-showcase",
+    "ref": "e3a0b87bc192841707644e6563bd1a6b00e9a5c1",
+    "version": "0.1.0",
+    "name": {
+      "pt": "Montra",
+      "en": "Showcase"
+    },
+    "description": {
+      "pt": "Faz as capas, o vídeo, o GIF e os textos para mostrar o teu jogo ou site no itch.io, no GitHub e no Build By Us.",
+      "en": "Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us."
+    },
+    "command": true
+  },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
     "ref": "b9ce992a5e016b4281ccec4d8c4d63720f67fbba",

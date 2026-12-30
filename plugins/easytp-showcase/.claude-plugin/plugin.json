@@ -1,0 +1,17 @@
+{
+  "name": "easytp-showcase",
+  "displayName": "Showcase",
+  "version": "0.1.0",
+  "description": "Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-showcase",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "showcase"
+  ]
+}

@@ -16,6 +16,11 @@
       "description": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
     },
     {
+      "name": "easytp-showcase",
+      "source": "./plugins/easytp-showcase",
+      "description": "Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us."
+    },
+    {
       "name": "easytp-sites",
       "source": "./plugins/easytp-sites",
       "description": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
