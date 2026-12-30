@@ -15,8 +15,8 @@
   },
   "scribble": {
     "repo": "goncalo-floro/easytp-scribble",
-    "ref": "d4859b248b1f81ff89ae184856e57fc3ddde60e5",
-    "version": "0.4.0",
+    "ref": "6ac599f244716e8f072f84124a2552d71a57d7b7",
+    "version": "0.4.1",
     "name": {
       "pt": "Rabisco",
       "en": "Scribble"
