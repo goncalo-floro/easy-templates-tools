@@ -1,8 +1,8 @@
 {
   "name": "easytp-topdown",
   "displayName": "Top-Down",
-  "version": "0.1.104",
-  "description": "Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot.",
+  "version": "0.1.105",
+  "description": "Make top-down adventure games without coding: maps, people who talk, keys, quests and enemies. For browsers, phones, Windows and Godot.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"

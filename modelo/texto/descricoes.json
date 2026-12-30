@@ -1,5 +1,8 @@
 {
   "platformer": "Make your own platform game and export it to Godot or Pygame, or ready to play in browsers and on phones.",
   "sites": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro.",
-  "tests": "Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine."
+  "tests": "Test websites and web apps without coding: broken links, errors, phones, contrast and your own steps. Runs on GitHub in Chrome, Firefox and Safari's engine.",
+  "scribble": "Turn a photo of a drawing into a list and a map that Claude can build from: game levels, web pages and diagrams.",
+  "showcase": "Make the covers, trailer, GIF and texts to show your game or website on itch.io, GitHub, Build By Us and social media.",
+  "topdown": "Make top-down adventure games without coding: maps, people who talk, keys, quests and enemies. For browsers, phones, Windows and Godot."
 }

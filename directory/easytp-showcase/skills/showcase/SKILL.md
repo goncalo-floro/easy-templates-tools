@@ -1,29 +1,26 @@
 ---
 name: showcase
-description: "Use when someone wants what this makes, new or changed later: Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us."
+description: "Use when someone wants what this makes, new or changed later: Make the covers, trailer, GIF and texts to show your game or website on itch.io, GitHub, Build By Us and social media."
 ---
 
 # Showcase
 
-Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us.
+Make the covers, trailer, GIF and texts to show your game or website on itch.io, GitHub, Build By Us and social media.
 
-You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-showcase/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
+You write the words, in one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-showcase/, adds their own pictures, and exports covers, a video, a GIF and the texts for each place. Don't draw covers and don't write the pages one by one: the editor makes them all from the same file.
 
 ## Steps
 
 1. Read `FORMAT.md`, next to this file. It has everything the file can hold.
-2. Ask only what you can't decide. Then write the file, using what the person told you and only the fields it needs. Never invent testimonials, clients, prices or numbers: leave that part out. Leave pictures and sounds out too: the person adds their own in the editor.
+2. Learn what the game or website is from what the person says, or from its README if you can see it. Ask only what you can't find. Write for someone who has never seen it, and say only what is true: never invent features, numbers, prizes or reviews.
 3. Check the file against `FORMAT.md` before you hand it over: it must be valid JSON, without comments, and use only the fields and names listed there.
 4. Give the person the file, named `showcase.json`. If you can't make files, give the text in one code block.
 5. Tell them how to use it, in their language and in a few words:
    - Open https://goncalo-floro.github.io/easytp-showcase/
-   - Choose **Open or start over**, then open the file or paste the text. On a first visit the editor may start with a question instead, with the option **I already have a file or a text**.
-   - Look at the result, and choose **Export** to take the project.
-
-## If the editor finds mistakes
-
-It lists them, with a button to copy the list. When the person pastes it here, fix the file and give it again, whole.
+   - Choose **I already have a showcase.json**, paste the text and choose **Open**.
+   - Add three or four pictures in **Pictures**, the best one first. Look at **Cover**, **Video** and **Texts**, and choose **Export**.
+6. If they ask which pictures to take, suggest three or four moments that show different things, without menus or messages in front.
 
 ## Changing it later
 
-Change the last file you wrote and give it again, whole. If the person already changed things in the editor, opening a new file replaces them: say so first, and suggest making small changes directly in the editor.
+Small changes are easier in the editor. A new file starts a new showcase, and the pictures have to be added again: say so before giving one.

@@ -1,6 +1,6 @@
 # Top-Down for Claude
 
-Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot.
+Make top-down adventure games without coding: maps, people who talk, keys, quests and enemies. For browsers, phones, Windows and Godot.
 
 Ask Claude for it in your own words. Claude writes one short file, and you open it in the free [editor](https://goncalo-floro.github.io/easytp-topdown/), where you see the result, change what you like and export the whole project. It is faster than having Claude write everything from scratch, and it uses far less of your usage.
 

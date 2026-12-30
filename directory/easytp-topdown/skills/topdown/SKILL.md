@@ -1,11 +1,11 @@
 ---
 name: topdown
-description: "Use when someone wants what this makes, new or changed later: Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot."
+description: "Use when someone wants what this makes, new or changed later: Make top-down adventure games without coding: maps, people who talk, keys, quests and enemies. For browsers, phones, Windows and Godot."
 ---
 
 # Top-Down
 
-Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot.
+Make top-down adventure games without coding: maps, people who talk, keys, quests and enemies. For browsers, phones, Windows and Godot.
 
 You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-topdown/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
 

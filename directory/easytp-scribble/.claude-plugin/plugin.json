@@ -1,0 +1,17 @@
+{
+  "name": "easytp-scribble",
+  "displayName": "Scribble",
+  "version": "0.4.105",
+  "description": "Turn a photo of a drawing into a list and a map that Claude can build from: game levels, web pages and diagrams.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-scribble",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "scribble"
+  ]
+}

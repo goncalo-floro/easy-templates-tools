@@ -1,7 +1,7 @@
 """Escreve um plugin do Claude por cada ferramenta de tools.json, com ela lá dentro, e a lista deles. Uso: python plugins.py
 
 Em directory/ fica uma versão só de texto, para o diretório público do Claude, que não aceita código: o Claude escreve o ficheiro e a pessoa abre-o
-no site da ferramenta. Só a têm as ferramentas com um FORMAT.md, que explica o ficheiro, e com o endereço do site em "homepage" no package.json.
+no site da ferramenta. Uma ferramenta que se usa de outra maneira tem os seus textos em modelo/texto/<id>/. Das outras, só a têm as ferramentas com um FORMAT.md, que explica o ficheiro, e com o endereço do site em "homepage" no package.json.
 
 Corre sozinho sempre que se aceita, atualiza ou tira uma ferramenta. Não mudes plugins/ à mão: muda modelo/.
 """
@@ -31,7 +31,7 @@ def plain(text):
 
 
 # Sobe um de cada vez que mudas modelo/texto ou o que aqui se faz ao guia. Nunca desce: o diretório pede um número maior sempre que o conteúdo muda.
-TEXT = 4
+TEXT = 5
 TEXTS = {"platformer": 5, "sites": 5, "tests": 5}  # as que já mudaram mais vezes do que as outras
 
 
@@ -86,7 +86,7 @@ def bundle(tool, folder):
                 count += 1
         if not os.path.isfile(os.path.join(folder, command)) or count > MOST:
             raise easytp.TemplateError(f"Não dá para fazer o plugin do Claude: {'o comando do package.json não existe' if count <= MOST else f'são {count} ficheiros, e o máximo é {MOST}'}.")
-    return command.replace(os.sep, "/"), site, guide
+    return command.replace(os.sep, "/"), site if re.fullmatch(r"https://[\w./-]+", site) else "", guide
 
 
 def build(tools):
@@ -104,6 +104,10 @@ def build(tools):
             continue  # só se usa com o rato, por isso o Claude não a sabe usar
         name, about, plugin, owner = english(tool["name"], tool_id), english(tool.get("description"), tool_id), f"easytp-{tool_id}", tool["repo"].split("/")[0]
         command, site, guide = bundle(tool, os.path.join("plugins", plugin, "tool"))
+        mine = os.path.join(HOME, "modelo", "texto", tool_id)
+        if site and os.path.isfile(os.path.join(mine, "FORMAT.md")):
+            with open(os.path.join(mine, "FORMAT.md"), encoding="utf-8") as file:
+                guide = file.read()
         values = {"id": tool_id, "name": plain(name), "about": plain(about), "repo": tool["repo"], "owner": owner, "plugin": plugin, "list": REPO, "command": command, "site": site, "version": tool["version"], "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {about}", ensure_ascii=False)}
         for folder, models in (("plugins", "modelo"), ("directory", os.path.join("modelo", "texto"))):
             if folder == "directory" and not guide:
@@ -114,7 +118,8 @@ def build(tools):
                 says, name = shown.get(tool_id, about), named.get(tool_id, name)
                 values = {**values, "name": plain(name), "about": plain(says), "when": json.dumps(f"Use when someone wants what this makes, new or changed later: {says}", ensure_ascii=False)}
             for source, path in (("SKILL.md", f"skills/{tool_id}/SKILL.md"), ("README.md", "README.md")):
-                with open(os.path.join(HOME, models, source), encoding="utf-8") as file:
+                special = os.path.join(mine, source)
+                with open(special if folder == "directory" and os.path.isfile(special) else os.path.join(HOME, models, source), encoding="utf-8") as file:
                     text = file.read()
                 # Uma ferramenta que não funciona com uma descrição em JSON traz os seus próprios passos.
                 own = os.path.join("plugins", plugin, "tool", "PLUGIN.md")
