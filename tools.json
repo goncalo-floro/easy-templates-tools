@@ -1,8 +1,8 @@
 {
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "450d47250861a97b11193dc75aebf3c6999389c9",
-    "version": "1.1.1",
+    "ref": "e22529f01937671fc84e2c52f3bba5a530b0fbd8",
+    "version": "1.1.2",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
@@ -11,12 +11,56 @@
       "pt": "Faz o teu jogo de plataformas em 2D ou em 3D, e exporta-o para Godot ou Pygame, ou já pronto a jogar no browser e no telemóvel.",
       "en": "Make your own platform game in 2D or 3D, and export it to Godot or Pygame, or ready to play in browsers and on phones."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Jogos de plataformas em 2D ou em 3D",
+        "en": "Platform games in 2D or 3D"
+      },
+      {
+        "pt": "Inimigos, chefes, power-ups, pontos de controlo e vários mundos",
+        "en": "Enemies, bosses, power-ups, checkpoints and several worlds"
+      },
+      {
+        "pt": "Fazer um nível a partir de um desenho em papel",
+        "en": "Make a level from a drawing on paper"
+      },
+      {
+        "pt": "Confirmar sozinho que se chega às moedas e à saída",
+        "en": "Check by itself that coins and exits can be reached"
+      },
+      {
+        "pt": "Sai para browser, telemóvel, Windows, Godot e Pygame",
+        "en": "Exports to browsers, phones, Windows, Godot and Pygame"
+      }
+    ],
+    "commands": {
+      "new": {
+        "pt": "Fazer o jogo",
+        "en": "Make the game"
+      },
+      "check": {
+        "pt": "Dizer o que está mal, e se há sítios onde não se chega",
+        "en": "Say what is wrong, and which places can't be reached"
+      },
+      "update": {
+        "pt": "Levar para o jogo o que mudaste na descrição",
+        "en": "Bring your changes in the description into the game"
+      },
+      "try": {
+        "pt": "Abrir um jogo, jogar um bocadinho e guardar uma imagem",
+        "en": "Open a game, play a little and save a picture"
+      },
+      "draw": {
+        "pt": "Só a descrição de um desenho, para a mudares antes",
+        "en": "Only the description of a drawing, to change it first"
+      }
+    }
   },
   "scribble": {
     "repo": "goncalo-floro/easytp-scribble",
-    "ref": "a9e805c4720f394a16956efb91d35b0042fcc3b8",
-    "version": "0.5.0",
+    "ref": "4bd8cdc0f0956b213cd182ffbfd293f854129d66",
+    "version": "0.5.1",
     "name": {
       "pt": "Rabisco",
       "en": "Scribble"
@@ -25,12 +69,48 @@
       "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
       "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Ler um desenho ou uma fotografia de um papel",
+        "en": "Read a drawing or a photo of paper"
+      },
+      {
+        "pt": "Dizer o que lá está: nome, cor, forma e sítio",
+        "en": "Say what is there: name, color, shape and place"
+      },
+      {
+        "pt": "Ler letra escrita à mão, sem internet",
+        "en": "Read handwriting, without internet"
+      },
+      {
+        "pt": "Passar o desenho a um mapa de letras, para um nível",
+        "en": "Turn the drawing into a map of letters, for a level"
+      }
+    ],
+    "commands": {
+      "read": {
+        "pt": "Dizer as coisas que estão no desenho",
+        "en": "List the things in the drawing"
+      },
+      "map": {
+        "pt": "Passar o desenho a um mapa de letras",
+        "en": "Turn the drawing into a map of letters"
+      },
+      "new": {
+        "pt": "Guardar a lista e o mapa numa pasta",
+        "en": "Save the list and the map in a folder"
+      },
+      "check": {
+        "pt": "Dizer se o desenho se lê bem",
+        "en": "Say whether the drawing reads well"
+      }
+    }
   },
   "showcase": {
     "repo": "goncalo-floro/easytp-showcase",
-    "ref": "34d2314088fc173fef0b59d1c81de4087af0e390",
-    "version": "0.3.0",
+    "ref": "39edda3cab699696ff684772ed17b40621458974",
+    "version": "0.3.1",
     "name": {
       "pt": "Montra",
       "en": "Showcase"
@@ -39,12 +119,56 @@
       "pt": "Faz as capas, o vídeo, o GIF e os textos para mostrar o teu jogo ou site no itch.io, no GitHub e no Build By Us.",
       "en": "Make the covers, video, GIF and texts to show your game or website on itch.io, GitHub and Build By Us."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Capas no tamanho certo para itch.io, GitHub, YouTube e redes",
+        "en": "Covers in the right size for itch.io, GitHub, YouTube and social media"
+      },
+      {
+        "pt": "Imagens e vídeo tirados com o jogo a ser jogado sozinho",
+        "en": "Pictures and video taken while the game plays itself"
+      },
+      {
+        "pt": "Textos prontos para itch.io, README e Build By Us",
+        "en": "Texts ready for itch.io, READMEs and Build By Us"
+      },
+      {
+        "pt": "De um jogo a tudo pronto, com site, numa só ordem",
+        "en": "From a game to everything ready, website included, in one command"
+      }
+    ],
+    "commands": {
+      "all": {
+        "pt": "Tudo de uma vez: jogo, imagens, vídeo, site e testes",
+        "en": "Everything at once: game, pictures, video, website and tests"
+      },
+      "make": {
+        "pt": "Tudo, menos o site",
+        "en": "Everything but the website"
+      },
+      "shots": {
+        "pt": "Só as imagens, para veres se os passos estão bem",
+        "en": "Only the pictures, to see if the steps are right"
+      },
+      "check": {
+        "pt": "Dizer o que falta, sem abrir nada",
+        "en": "Say what is missing, without opening anything"
+      },
+      "site": {
+        "pt": "Preparar um site para a ferramenta Sites",
+        "en": "Prepare a website for the Sites tool"
+      },
+      "example": {
+        "pt": "Escrever um showcase.json para começares",
+        "en": "Write a showcase.json to start from"
+      }
+    }
   },
   "sites": {
     "repo": "goncalo-floro/easytp-sites",
-    "ref": "e5fd3d001dea232a9bef232c5a3e81bf213004b6",
-    "version": "0.12.0",
+    "ref": "35fd26fe25f0207274f08635ef763476e1ee7344",
+    "version": "0.12.1",
     "name": {
       "pt": "Sites",
       "en": "Sites"
@@ -53,12 +177,64 @@
       "pt": "Faz um site em várias línguas, pronto para o GitHub Pages, em HTML, React, Vue ou Astro.",
       "en": "Make a website in several languages, ready for GitHub Pages, in HTML, React, Vue or Astro."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Portfólios, páginas de projeto, de jogo ou de evento",
+        "en": "Portfolios, and pages for projects, games or events"
+      },
+      {
+        "pt": "Várias línguas, modo escuro e telemóvel já feitos",
+        "en": "Several languages, dark mode and phones already done"
+      },
+      {
+        "pt": "Fazer o site a partir de um desenho em papel",
+        "en": "Make the website from a drawing on paper"
+      },
+      {
+        "pt": "Mudar cores, letra e logótipo numa linha",
+        "en": "Change colors, font and logo in one line"
+      },
+      {
+        "pt": "Sai em HTML, React, Vue ou Astro, pronto para o GitHub Pages",
+        "en": "Comes out in HTML, React, Vue or Astro, ready for GitHub Pages"
+      }
+    ],
+    "commands": {
+      "new": {
+        "pt": "Fazer o site",
+        "en": "Make the website"
+      },
+      "check": {
+        "pt": "Dizer o que está mal, e o que falta traduzir",
+        "en": "Say what is wrong, and what still needs translating"
+      },
+      "update": {
+        "pt": "Voltar a escrever as páginas depois de mudares o site.json",
+        "en": "Write the pages again after you change site.json"
+      },
+      "style": {
+        "pt": "Mudar cores, letra, logótipo ou tema",
+        "en": "Change colors, font, logo or theme"
+      },
+      "colors": {
+        "pt": "Dizer as cores de uma imagem",
+        "en": "List the colors of a picture"
+      },
+      "draw": {
+        "pt": "Só a descrição de um desenho, para a mudares antes",
+        "en": "Only the description of a drawing, to change it first"
+      },
+      "example": {
+        "pt": "Mostrar um site inteiro, para começares",
+        "en": "Print a whole website to start from"
+      }
+    }
   },
   "tests": {
     "repo": "goncalo-floro/easytp-tests",
-    "ref": "c4f6e5628c332425576b59607f6511ac08c66d76",
-    "version": "0.4.0",
+    "ref": "f74e0207fb6643d43dc0c7d0409adb43b7037f24",
+    "version": "0.4.1",
     "name": {
       "pt": "Testes",
       "en": "Tests"
@@ -67,12 +243,60 @@
       "pt": "Testa o teu site sozinho, a partir de uma lista curta, e diz em poucas linhas o que falhou.",
       "en": "Test your website by itself, from a short list, and hear what failed in a few lines."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Testar qualquer site: clicar, escrever e ver o que aparece",
+        "en": "Test any website: click, type and see what appears"
+      },
+      {
+        "pt": "Encontrar ligações partidas, erros e problemas no telemóvel",
+        "en": "Find broken links, errors and problems on phones"
+      },
+      {
+        "pt": "Correr em Chrome, Firefox e Safari",
+        "en": "Run in Chrome, Firefox and Safari"
+      },
+      {
+        "pt": "Correr sozinho no GitHub em cada mudança",
+        "en": "Run by itself on GitHub on every change"
+      },
+      {
+        "pt": "Encurtar registos compridos até ao que interessa",
+        "en": "Shorten long logs down to what matters"
+      }
+    ],
+    "commands": {
+      "new": {
+        "pt": "Juntar testes a um site que já existe",
+        "en": "Add tests to a website that already exists"
+      },
+      "check": {
+        "pt": "Dizer o que está mal na lista",
+        "en": "Say what is wrong in the list"
+      },
+      "update": {
+        "pt": "Levar o motor novo, sem mexer nos teus testes",
+        "en": "Get the new engine, without touching your tests"
+      },
+      "ci": {
+        "pt": "Esperar pelo GitHub e dizer só o que falhou",
+        "en": "Wait for GitHub and say only what failed"
+      },
+      "short": {
+        "pt": "Encurtar um registo comprido",
+        "en": "Shorten a long log"
+      },
+      "example": {
+        "pt": "Mostrar uma lista, para começares",
+        "en": "Print a list to start from"
+      }
+    }
   },
   "topdown": {
     "repo": "goncalo-floro/easytp-topdown",
-    "ref": "92d321c488c7aa06c4ca7c020909ccd48d88d321",
-    "version": "0.4.0",
+    "ref": "0583cba896b709af11a8962b3b22919da0d3c737",
+    "version": "0.4.1",
     "name": {
       "pt": "Top-Down",
       "en": "Top-Down"
@@ -81,6 +305,50 @@
       "pt": "Faz jogos vistos de cima, com mapas, pessoas que falam, chaves e missões, para o browser, o telemóvel, o Windows e o Godot.",
       "en": "Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot."
     },
-    "command": true
+    "command": true,
+    "can": [
+      {
+        "pt": "Aventuras vistas de cima, com salas ligadas, chaves, baús e missões",
+        "en": "Top-down adventures with linked rooms, keys, chests and quests"
+      },
+      {
+        "pt": "Conversas com escolhas, inimigos, chefes, espadas e arcos",
+        "en": "Dialogue with choices, enemies, bosses, swords and bows"
+      },
+      {
+        "pt": "Fazer o jogo a partir de um desenho em papel",
+        "en": "Make the game from a drawing on paper"
+      },
+      {
+        "pt": "Confirmar sozinho que o jogo se consegue acabar",
+        "en": "Check by itself that the game can be finished"
+      },
+      {
+        "pt": "Sai para browser, telemóvel, Windows e Godot",
+        "en": "Exports to browsers, phones, Windows and Godot"
+      }
+    ],
+    "commands": {
+      "new": {
+        "pt": "Fazer o jogo",
+        "en": "Make the game"
+      },
+      "check": {
+        "pt": "Dizer o que está mal, e se o jogo se consegue acabar",
+        "en": "Say what is wrong, and whether the game can be finished"
+      },
+      "update": {
+        "pt": "Atualizar um jogo depois de mudares o game.js",
+        "en": "Update a game after you change its game.js"
+      },
+      "draw": {
+        "pt": "Só a descrição de um desenho, para a mudares antes",
+        "en": "Only the description of a drawing, to change it first"
+      },
+      "example": {
+        "pt": "Mostrar um jogo inteiro, para começares",
+        "en": "Print a whole game to start from"
+      }
+    }
   }
 }

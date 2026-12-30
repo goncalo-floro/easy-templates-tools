@@ -15,7 +15,7 @@ Ask Claude for it in your own words. Claude writes one short file, the tool make
 
 ## What it runs
 
-The plugin has one skill, and the whole [tool](https://github.com/goncalo-floro/easytp-scribble) in `tool/`, version 0.5.0. Claude runs `tool/scribble.mjs` with [Node.js](https://nodejs.org) 20 or newer, on your computer or in Claude's workspace. It reads the file that Claude wrote and your own images and sounds, and writes a new project folder.
+The plugin has one skill, and the whole [tool](https://github.com/goncalo-floro/easytp-scribble) in `tool/`, version 0.5.1. Claude runs `tool/scribble.mjs` with [Node.js](https://nodejs.org) 20 or newer, on your computer or in Claude's workspace. It reads the file that Claude wrote and your own images and sounds, and writes a new project folder.
 
 It downloads nothing and sends nothing: no usage data, no files and no names. The project it makes is yours. Its own README says what that project needs, such as installing Godot or running `npm install`.
 
