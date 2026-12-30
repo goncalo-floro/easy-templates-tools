@@ -54,8 +54,8 @@ Para o mostrares, o Exportar também leva imagens para a [Montra](https://github
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#f8464c937c1dc4b133b7344f168a64f1a8b64282 help                              # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#f8464c937c1dc4b133b7344f168a64f1a8b64282 new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#450d47250861a97b11193dc75aebf3c6999389c9 help                              # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#450d47250861a97b11193dc75aebf3c6999389c9 new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md), e o do 3D em [RECIPE3D.md](RECIPE3D.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.

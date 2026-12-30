@@ -9,7 +9,7 @@ node site.mjs new site.json --base react        # html, react, vue ou astro. Cri
 node site.mjs update "O meu site"               # só em html: volta a escrever as páginas
 ```
 
-De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#8797f8ddeb8064900c6286488443b35c03bfca00` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
+De fora do repositório é `npx -y github:goncalo-floro/easytp-sites#e5fd3d001dea232a9bef232c5a3e81bf213004b6` em vez de `node site.mjs`. Em React, Vue e Astro, o `site.json` vai para `src/`, e basta mudá-lo.
 
 ## A partir de um desenho
 
@@ -70,7 +70,7 @@ node site.mjs style "Outro site" --theme tema.json                     # o mesmo
 
 - **Textos:** um texto simples serve para todas as línguas, ou `{ "pt": "...", "en": "..." }`. O que faltar aparece na primeira língua de `languages`. Há `pt`, `en`, `es`, `fr`, `de`, `it`, `nl` e `pl`.
 - **Nos campos `text` e `answer`:** `**negrito**`, `[ligação](endereço)`, linhas começadas por `- ` fazem uma lista, e uma linha vazia faz um parágrafo.
-- **Endereços:** `https://...`, um email, `page:id` para outra página, `page:id#bloco` ou `#bloco` para um bloco.
+- **Endereços:** `https://...`, um email, `page:id` para outra página, `page:id#bloco` ou `#bloco` para um bloco, ou uma pasta que ponhas ao lado das páginas, como `jogar/index.html`.
 - **Imagens:** ficam em `images/`, ao lado do `site.json`, e escreve-se `"image": "images/foto.jpg"`, com `alt` a dizer o que mostra.
 - **Só uma página?** Podes pôr `blocks` logo no princípio, sem `pages`.
 

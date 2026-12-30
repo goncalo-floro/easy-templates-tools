@@ -2,7 +2,7 @@
 
 Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que prepara tudo o que é preciso para mostrar um jogo ou um site: capas, vídeo, GIF e textos.
 
-### [▶ Abrir a Montra](https://goncalo-floro.github.io/easytp-showcase/)
+### [▶ Abrir a Montra](https://goncalo-floro.github.io/easytp-showcase/) · [Instalar no Claude](https://claude.ai/customize/plugins/id/c15ddbcb-fd3a-4919-8993-a1ba0aa5ac3c%40anthropic-plugin-directory?via=directory)
 
 ![A interface, com uma capa feita de três imagens de um jogo](demo/interface.png)
 
@@ -35,7 +35,7 @@ O comando precisa do [Node](https://nodejs.org). O browser instala-se sozinho na
 
 - **Fizeste o jogo no [Platformer](https://github.com/goncalo-floro/easytp-platformer) ou no [Top-Down](https://github.com/goncalo-floro/easytp-topdown)?** No Exportar de lá, "Fazer capas e vídeo" traz as imagens para aqui.
 - **Queres um site?** No Exportar daqui, "Fazer um site com isto" abre o [Sites](https://github.com/goncalo-floro/easytp-sites) com os textos e as imagens no lugar.
-- **No comando:** `showcase make PASTA` percebe sozinho um projeto do Platformer, do Top-Down ou do Sites.
+- **No comando:** `showcase all PASTA` percebe sozinho um projeto do Platformer, do Top-Down ou do Sites. Faz as imagens, as capas, o vídeo e um site com o jogo lá dentro, e no fim corre os testes.
 
 ## Para uma IA
 
