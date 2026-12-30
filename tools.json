@@ -54,5 +54,19 @@
       "en": "Test your website by itself, from a short list, and hear what failed in a few lines."
     },
     "command": true
+  },
+  "topdown": {
+    "repo": "goncalo-floro/easytp-topdown",
+    "ref": "f5fa73a3870562b1c43aa27b90141ea82aeb505c",
+    "version": "0.1.1",
+    "name": {
+      "pt": "Top-Down",
+      "en": "Top-Down"
+    },
+    "description": {
+      "pt": "Faz jogos vistos de cima, com mapas, pessoas que falam, chaves e missões, para o browser, o telemóvel, o Windows e o Godot.",
+      "en": "Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot."
+    },
+    "command": true
   }
 }

@@ -1,0 +1,17 @@
+{
+  "name": "easytp-topdown",
+  "displayName": "Top-Down",
+  "version": "0.1.104",
+  "description": "Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-topdown",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "topdown"
+  ]
+}
