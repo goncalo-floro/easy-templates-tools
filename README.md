@@ -13,7 +13,7 @@ easytp install platformer   # instala uma
 Cada ferramenta que se possa usar por comandos é também um plugin do Claude. Vês a descrição de cada uma e juntas só as que quiseres:
 
 - **Na app do Claude:** em **Plugins**, escolhe **Add > Add marketplace**, escreve `goncalo-floro/easy-templates-tools`, e junta as que te servirem.
-- **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`.  Só a entrada, de uma vez: `/plugin install easytp --marketplace goncalo-floro/easy-templates-tools`.
+- **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`. Só a entrada, de uma vez: `/plugin install easytp --marketplace goncalo-floro/easy-templates-tools`.
 
 Não sabes qual? Junta só o **Easy Templates** (`easytp`): percebe o que queres fazer, traz os guias de todas e sugere as outras quando fazem falta.
 
