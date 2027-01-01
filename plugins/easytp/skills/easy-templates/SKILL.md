@@ -24,6 +24,7 @@ Free tools that start a whole project from one short file. You pick the tool and
 1. Pick the tool from what the person wants to end up with. If two fit equally well, ask one short question that tells them apart. If none fits, say so in one sentence and do the work the usual way: don't bend the idea to fit a tool.
 2. If that tool already has a skill of its own here, use that skill and stop reading this one.
 3. Read `STEPS.md` in the tool's folder, next to this file, and follow it. The other files it names are in the same folder. Read only the folder you need.
+4. The guides name the editor's buttons in English, but the editor opens in the person's language. If that is another language, give the name in both: in Portuguese, **Open or start over** is **Abrir ou recomeçar** and **Export** is **Exportar**.
 
 ## When it takes more than one
 

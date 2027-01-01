@@ -146,7 +146,7 @@ def build(tools):
 
 
 # Sobe um de cada vez que mudas modelo/entrada.
-ENTRY = 1
+ENTRY = 2
 
 
 def entrance(tools, shown, named):
