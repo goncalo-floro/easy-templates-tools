@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "easytp",
+      "source": "./plugins/easytp",
+      "description": "Say what you want to make: a game, a visual novel, a website, covers or tests. Claude picks the right free tool and writes its file, and you export the whole project."
+    },
+    {
       "name": "easytp-novel",
       "source": "./plugins/easytp-novel",
       "description": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."

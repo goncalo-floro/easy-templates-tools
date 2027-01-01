@@ -146,6 +146,30 @@ class ListTest(unittest.TestCase):
         self.run_event("/remover rpg")
         self.assertEqual((listed(), os.path.exists("plugins")), ([], False))
 
+    def test_the_entrance_has_only_the_owner_s_tools(self):
+        build = lista.plugins.build
+        self.zip = package(**{"package.json": '{"homepage": "https://ana.github.io/rpg/", "bin": {"rpg": "rpg.mjs"}}', "rpg.mjs": "//", "FORMAT.md": "# O ficheiro\n\nTexto.\n"})
+        tool = lambda version, about: {"repo": "ana/easytp-rpg", "ref": OLD, "version": version, "name": "RPG", "description": about, "command": "rpg.mjs"}  # noqa: E731
+        plugin = lambda folder: json.load(open(f"{folder}/easytp/.claude-plugin/plugin.json", encoding="utf-8"))  # noqa: E731
+        with mock.patch.object(tools, "download", side_effect=self.download):
+            build({"rpg": tool("0.9.9", "Jogos")})
+            self.assertFalse(os.path.exists("plugins/easytp") or os.path.exists("directory/easytp"))  # é de outra pessoa
+            with mock.patch.object(lista.plugins, "REPO", "ana/lista"):
+                build({"rpg": tool("0.9.9", "Jogos | <b>x</b>")})
+                before = plugin("directory")["version"]
+                build({"rpg": tool("1.0.0", "Jogos | <b>x</b>")})
+        self.assertGreater([int(n) for n in plugin("directory")["version"].split(".")], [int(n) for n in before.split(".")])
+        self.assertEqual([p["name"] for p in json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))["plugins"]], ["easytp", "easytp-rpg"])
+        for folder in ("plugins", "directory"):
+            home = f"{folder}/easytp/skills/easy-templates"
+            self.assertEqual(sorted(os.listdir(f"{home}/rpg")), ["FORMAT.md", "STEPS.md"])
+            with open(f"{home}/SKILL.md", encoding="utf-8") as file:
+                text = file.read()
+            self.assertTrue("<<" not in text and "Jogos \\| " in text and "<b>" not in text.replace("\\<b", ""))
+            self.assertEqual("easytp-rpg" in text, folder == "plugins")
+        with open("directory/easytp/skills/easy-templates/rpg/STEPS.md", encoding="utf-8") as file:
+            self.assertTrue(file.read().startswith("# RPG\n"))
+
     def test_only_the_owner_gives_orders(self):
         self.run_event()
         for who in ("NONE", "CONTRIBUTOR", "COLLABORATOR"):

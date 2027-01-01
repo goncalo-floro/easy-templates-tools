@@ -13,7 +13,9 @@ easytp install platformer   # instala uma
 Cada ferramenta que se possa usar por comandos é também um plugin do Claude. Vês a descrição de cada uma e juntas só as que quiseres:
 
 - **Na app do Claude:** em **Plugins**, escolhe **Add > Add marketplace**, escreve `goncalo-floro/easy-templates-tools`, e junta as que te servirem.
-- **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`.
+- **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`.  Só a entrada, de uma vez: `/plugin install easytp --marketplace goncalo-floro/easy-templates-tools`.
+
+Não sabes qual? Junta só o **Easy Templates** (`easytp`): percebe o que queres fazer, traz os guias de todas e sugere as outras quando fazem falta.
 
 A seguir pede o que queres por palavras tuas. O Claude só descarrega uma ferramenta quando precisa dela.
 
@@ -47,6 +49,8 @@ Responde ao pedido com:
 As ferramentas do dono desta lista só precisam de `/aprovar` da primeira vez. Depois, cada release nova entra sozinha, em menos de uma hora, ou logo se carregares em **Run workflow** em [Próprias](https://github.com/goncalo-floro/easy-templates-tools/actions/workflows/proprias.yml).
 
 Os plugins do Claude escrevem-se sozinhos a partir da lista (`plugins.py` e `modelo/`). Não mudes `plugins/` nem `directory/` à mão. Em `directory/` está a versão só de texto, para o diretório público do Claude, que não aceita código: faz-se quando a ferramenta tem um `FORMAT.md`, com o formato do ficheiro, e o endereço do seu site em `homepage`, no `package.json`. Se mudares `modelo/texto/`, sobe o `TEXT` em `plugins.py`: é o que dá um número de versão novo no diretório. Uma ferramenta que não se usa com o ficheiro do costume tem os seus próprios textos em `modelo/texto/<nome>/`. A descrição que lá aparece está em `modelo/texto/descricoes.json`, e nos plugins já publicados fica igual à que está no ar. O nome não se pode mudar depois de publicado. Os textos de um plugin já publicado estão em `modelo/publicado/`, e ficam iguais aos que estão no ar: o diretório recusa sozinho uma versão que os mude. Para os mudar, é preciso apagar essa pasta e pedir um **Appeal**.
+
+O plugin de entrada, `easytp`, também se escreve sozinho, a partir de `modelo/entrada/`, e só leva as ferramentas do dono da lista. Se mudares essa pasta, sobe o `ENTRY` em `plugins.py`. Quando uma ferramenta for publicada no diretório, junta o endereço dela a `modelo/entrada/instalar.json`.
 
 Só o dono deste repositório pode dar estas ordens. **Vê o código antes de aprovar:** a verificação confirma que a ferramenta funciona, não que é de confiança.
 

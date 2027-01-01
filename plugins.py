@@ -139,7 +139,58 @@ def build(tools):
             if os.path.isdir(frozen):
                 shutil.copytree(frozen, os.path.join("directory", plugin), dirs_exist_ok=True)
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
+    first = entrance(tools, shown, named)
+    listed = [first, *listed] if first else listed  # a entrada vem primeiro
     write(os.path.join(".claude-plugin", "marketplace.json"), json.dumps({"name": "easy-templates", "description": "Tools that start whole projects from one short file. Add only the ones you want.", "owner": {"name": "Gonçalo Floro"}, "plugins": listed}, ensure_ascii=False, indent=2) + "\n")
+
+
+# Sobe um de cada vez que mudas modelo/entrada.
+ENTRY = 1
+
+
+def entrance(tools, shown, named):
+    """O plugin de entrada: percebe o que a pessoa quer, e traz os guias de todas as ferramentas do dono da lista. Os de outras pessoas ficam de fora, porque os guias são instruções dadas em nome dele."""
+    owner, home = REPO.split("/")[0], os.path.join(HOME, "modelo", "entrada")
+    mine = [tool_id for tool_id, tool in sorted(tools.items()) if tool["repo"].split("/")[0].lower() == owner.lower() and os.path.isdir(os.path.join("directory", f"easytp-{tool_id}"))]
+    if not mine:
+        return None
+
+    def read(name):
+        with open(os.path.join(home, name), encoding="utf-8") as file:
+            return file.read()
+
+    links, cell = json.loads(read("instalar.json")), lambda text: plain(text).replace("|", "\\|")
+    name = {t: cell(named.get(t) or english(tools[t]["name"], t)) for t in mine}
+    about = {t: cell(shown.get(t) or english(tools[t].get("description"), t)) for t in mine}
+    site = {}
+    for t in mine:
+        with open(os.path.join("directory", f"easytp-{t}", "README.md"), encoding="utf-8") as file:
+            site[t] = re.search(r"\[editor\]\((https://[\w./-]+)\)", file.read())
+    says = "Say what you want to make: a game, a visual novel, a website, covers or tests. Claude picks the right free tool and writes its file, and you export the whole project."
+    # Cada versão de uma ferramenta só sobe, por isso a soma também
+    number = sum(int(a) * 10000 + int(b) * 100 + int(c) for a, b, c in ((re.findall(r"\d+", tools[t]["version"]) + ["0"] * 3)[:3] for t in mine))
+    for folder in ("plugins", "directory"):
+        target = os.path.join(folder, "easytp")
+        rows = [(name[t], f"`easytp-{t}`" if folder == "plugins" else f"[{name[t]}]({links[t]})") for t in mine if folder == "plugins" or t in links]
+        install = read(f"{folder}.md").replace("<<links>>", "\n".join(f"| {a} | {b} |" for a, b in rows)).strip()
+        write(os.path.join(target, "skills", "easy-templates", "SKILL.md"), read("SKILL.md").replace("<<tools>>", "\n".join(f"| `{t}/` | **{name[t]}.** {about[t]} |" for t in mine)).replace("<<install>>", install).strip() + "\n")
+        write(os.path.join(target, "README.md"), read("README.md").replace("<<editors>>", "\n".join(f"| {f'[{name[t]}]({site[t][1]})' if site[t] else name[t]} | {about[t]} |" for t in mine)))
+        for t in mine:
+            source = os.path.join("directory", f"easytp-{t}", "skills", t)
+            for file_name in sorted(os.listdir(source)):
+                with open(os.path.join(source, file_name), encoding="utf-8") as file:
+                    text = file.read()
+                if file_name == "SKILL.md":  # sem o cabeçalho, que é o de uma skill à parte
+                    file_name, text = "STEPS.md", text.split("\n---\n", 1)[1].lstrip()
+                write(os.path.join(target, "skills", "easy-templates", t, file_name), text)
+        for source, path in (("LICENSE", "LICENSE"), ("icon.png", ".claude-plugin/icon.png")):
+            os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
+            shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
+        write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": "easytp", "displayName": "Easy Templates", "version": f"1.{len(mine)}.{number + ENTRY}", "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{owner}/easy_templates", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", "game", "website", "visual-novel"]}, ensure_ascii=False, indent=2) + "\n")
+    frozen = os.path.join(HOME, "modelo", "publicado", "easytp")
+    if os.path.isdir(frozen):
+        shutil.copytree(frozen, os.path.join("directory", "easytp"), dirs_exist_ok=True)
+    return {"name": "easytp", "source": "./plugins/easytp", "description": says}
 
 
 if __name__ == "__main__":
