@@ -154,7 +154,7 @@ class ListTest(unittest.TestCase):
         with mock.patch.object(tools, "download", side_effect=self.download):
             build({"rpg": tool("0.9.9", "Jogos")})
             self.assertFalse(os.path.exists("plugins/easytp") or os.path.exists("directory/easytp"))  # é de outra pessoa
-            with mock.patch.object(lista.plugins, "REPO", "ana/lista"):
+            with mock.patch.object(lista.plugins, "REPO", "ana/lista"), mock.patch.object(lista.plugins, "FROZEN", "nada"):
                 build({"rpg": tool("0.9.9", "Jogos | <b>x</b>")})
                 before = plugin("directory")["version"]
                 build({"rpg": tool("1.0.0", "Jogos | <b>x</b>")})

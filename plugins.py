@@ -15,6 +15,7 @@ from easy_templates import tools as easytp
 
 HOME = os.path.dirname(os.path.abspath(__file__))
 REPO = "goncalo-floro/easy-templates-tools"
+FROZEN = os.path.join(HOME, "modelo", "publicado")
 FOLDERS = (".claude-plugin", "plugins", "directory")
 # O que o comando não usa, e os limites do diretório de plugins do Claude: ficheiros até 256 KiB, e 512 ao todo.
 OUTSIDE, BIGGEST, MOST = {".git", ".github", ".gitattributes", "demo", "docs", "making", "site", "testes", "tests"}, 256 * 1024, 500
@@ -135,7 +136,7 @@ def build(tools):
         if guide:
             write(os.path.join("directory", plugin, "skills", tool_id, "FORMAT.md"), imageless(guide))
             # O que já está publicado fica com os textos iguais: o diretório recusa sozinho uma versão que os mude, porque têm endereços.
-            frozen = os.path.join(HOME, "modelo", "publicado", tool_id)
+            frozen = os.path.join(FROZEN, tool_id)
             if os.path.isdir(frozen):
                 shutil.copytree(frozen, os.path.join("directory", plugin), dirs_exist_ok=True)
         listed.append({"name": plugin, "source": f"./plugins/{plugin}", "description": about})
@@ -187,7 +188,7 @@ def entrance(tools, shown, named):
             os.makedirs(os.path.dirname(os.path.join(target, path)), exist_ok=True)
             shutil.copyfile(os.path.join(HOME, "modelo", source), os.path.join(target, path))
         write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": "easytp", "displayName": "Easy Templates", "version": f"1.{len(mine)}.{number + ENTRY}", "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{owner}/easy_templates", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", "game", "website", "visual-novel"]}, ensure_ascii=False, indent=2) + "\n")
-    frozen = os.path.join(HOME, "modelo", "publicado", "easytp")
+    frozen = os.path.join(FROZEN, "easytp")
     if os.path.isdir(frozen):
         shutil.rmtree(os.path.join("directory", "easytp", "skills"))  # uma ferramenta nova só lá entra com um pedido novo
         shutil.copytree(frozen, os.path.join("directory", "easytp"), dirs_exist_ok=True)
