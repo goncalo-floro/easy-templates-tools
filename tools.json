@@ -1,8 +1,8 @@
 {
   "novel": {
     "repo": "goncalo-floro/easytp-novel",
-    "ref": "c1031c27bb42b3e6569029774ccae78edd5c49df",
-    "version": "0.1.0",
+    "ref": "69310231ba553d0adcfc904bdd69c346ffbe192d",
+    "version": "0.2.0",
     "name": {
       "pt": "Novela",
       "en": "Novel"
@@ -171,8 +171,8 @@
   },
   "showcase": {
     "repo": "goncalo-floro/easytp-showcase",
-    "ref": "02e1bc5395143a3385e97dcadb91a839f8e7625a",
-    "version": "0.4.0",
+    "ref": "6308a8aba626d9498e4cedba291e8442e9a8a0f8",
+    "version": "0.5.0",
     "name": {
       "pt": "Montra",
       "en": "Showcase"
