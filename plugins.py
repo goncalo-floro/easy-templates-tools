@@ -189,6 +189,7 @@ def entrance(tools, shown, named):
         write(os.path.join(target, ".claude-plugin", "plugin.json"), json.dumps({"name": "easytp", "displayName": "Easy Templates", "version": f"1.{len(mine)}.{number + ENTRY}", "description": says, "author": {"name": owner, "url": f"https://github.com/{owner}"}, "homepage": f"https://github.com/{owner}/easy_templates", "repository": f"https://github.com/{REPO}", "license": "MIT", "keywords": ["easy-templates", "game", "website", "visual-novel"]}, ensure_ascii=False, indent=2) + "\n")
     frozen = os.path.join(HOME, "modelo", "publicado", "easytp")
     if os.path.isdir(frozen):
+        shutil.rmtree(os.path.join("directory", "easytp", "skills"))  # uma ferramenta nova só lá entra com um pedido novo
         shutil.copytree(frozen, os.path.join("directory", "easytp"), dirs_exist_ok=True)
     return {"name": "easytp", "source": "./plugins/easytp", "description": says}
 

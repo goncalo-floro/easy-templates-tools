@@ -15,7 +15,7 @@ Cada ferramenta que se possa usar por comandos é também um plugin do Claude. V
 - **Na app do Claude:** em **Plugins**, escolhe **Add > Add marketplace**, escreve `goncalo-floro/easy-templates-tools`, e junta as que te servirem.
 - **No Claude Code:** `/plugin marketplace add goncalo-floro/easy-templates-tools`, e depois `/plugin`. Só a entrada, de uma vez: `/plugin install easytp --marketplace goncalo-floro/easy-templates-tools`.
 
-Não sabes qual? Junta só o **Easy Templates** (`easytp`): percebe o que queres fazer, traz os guias de todas e sugere as outras quando fazem falta.
+Não sabes qual? [Instala só o **Easy Templates**](https://claude.ai/customize/plugins/id/3f172d71-ce53-4c08-87a3-f5f084d9b496%40anthropic-plugin-directory?via=directory): percebe o que queres fazer, traz os guias de todas e sugere as outras quando fazem falta.
 
 A seguir pede o que queres por palavras tuas. O Claude só descarrega uma ferramenta quando precisa dela.
 
