@@ -55,8 +55,8 @@ Para o mostrares, o Exportar também leva imagens para a [Montra](https://github
 Em vez de escrever o jogo todo, descreves o que é diferente num ficheiro pequeno, e a ferramenta faz o resto:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#2da215074fdae04e3a4984979da9e677a545058a help guide                          # o guia da descrição
-npx -y github:goncalo-floro/easytp-platformer#2da215074fdae04e3a4984979da9e677a545058a new recipe.json --base godot      # ou pygame, ou ready
+npx -y github:goncalo-floro/easytp-platformer#3d8917726c3c4de747c7e0d84353d7860fde066c help guide                          # o guia da descrição
+npx -y github:goncalo-floro/easytp-platformer#3d8917726c3c4de747c7e0d84353d7860fde066c new recipe.json --base godot      # ou pygame, ou ready
 ```
 
 O formato está em [RECIPE.md](RECIPE.md), e o do 3D em [RECIPE3D.md](RECIPE3D.md). Precisa do Node 20 ou mais recente. Cada projeto traz também um `AGENTS.md`, que diz a uma IA onde está cada coisa, e um teste rápido que corre todos os níveis sozinho.
@@ -106,7 +106,7 @@ export GODOT=caminho/do/godot
 node making/lang.mjs        # confirma que ui/lang.js tem todos os textos
 node making/build.mjs       # depois de mexer em ui/model.js, ui/godot.js ou ui/pygame.js
 node making/site.mjs pronto # monta o site numa pasta
-python making/engine.py     # depois de mexer em bases/godot; com 3d no fim, só o do 3D
+python making/engine.py     # depois de mexer em bases/godot; com packs no fim, só os jogos, sem o motor
 python tests/run.py         # precisa do pygame-ce
 python tests/recipe.py      # jogos feitos a partir de uma descrição
 python tests/ui.py          # precisa do Playwright e do Pillow
@@ -114,6 +114,6 @@ python tests/ui.py          # precisa do Playwright e do Pillow
 
 **Lançar uma versão:** muda a `version` no `tool.json` e publica uma release com esse número, por exemplo `v0.7.0`. O site e as atualizações usam sempre a última release, nunca o que está só na `main`.
 
-O `engine.py` precisa dos *export templates* web do Godot 4.4.1.
+Sem `packs`, o `engine.py` precisa dos *export templates* web do Godot 4.4.1.
 
 </details>

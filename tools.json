@@ -63,8 +63,8 @@
   },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
-    "ref": "2da215074fdae04e3a4984979da9e677a545058a",
-    "version": "1.2.0",
+    "ref": "3d8917726c3c4de747c7e0d84353d7860fde066c",
+    "version": "1.3.0",
     "name": {
       "pt": "Platformer",
       "en": "Platformer"
@@ -171,8 +171,8 @@
   },
   "showcase": {
     "repo": "goncalo-floro/easytp-showcase",
-    "ref": "d1eb18af9b5ea444563c53653eff84479769384f",
-    "version": "0.3.2",
+    "ref": "02e1bc5395143a3385e97dcadb91a839f8e7625a",
+    "version": "0.4.0",
     "name": {
       "pt": "Montra",
       "en": "Showcase"
@@ -357,8 +357,8 @@
   },
   "topdown": {
     "repo": "goncalo-floro/easytp-topdown",
-    "ref": "778b3c18e0f6d90c653e5a21a7e0479804a2ba9d",
-    "version": "0.4.2",
+    "ref": "9de469d190f6a2304ee70b043b0727a71c897786",
+    "version": "0.5.0",
     "name": {
       "pt": "Top-Down",
       "en": "Top-Down"

@@ -12,7 +12,7 @@ python check.py   # confirma os ficheiros e corre cada nível sozinho; corre-o d
 Se houver, níveis, inimigos, armadilhas, movimentos e ecrãs mudam-se lá, e não em `data/`, porque o `update` volta a escrever `data/`:
 
 ```bash
-npx -y github:goncalo-floro/easytp-platformer#2da215074fdae04e3a4984979da9e677a545058a update recipe.json
+npx -y github:goncalo-floro/easytp-platformer#3d8917726c3c4de747c7e0d84353d7860fde066c update recipe.json
 ```
 
 O formato está no `RECIPE.md` de https://github.com/goncalo-floro/easytp-platformer. Quem não quiser usar isso apaga o `recipe.json` e mexe em `data/` à vontade.

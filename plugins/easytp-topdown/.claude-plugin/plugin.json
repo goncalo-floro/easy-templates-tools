@@ -1,7 +1,7 @@
 {
   "name": "easytp-topdown",
   "displayName": "Top-Down",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Make top-down games with maps, people who talk, keys and quests, for browsers, phones, Windows and Godot.",
   "author": {
     "name": "goncalo-floro",
