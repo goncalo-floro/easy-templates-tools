@@ -1,7 +1,7 @@
 {
   "name": "easytp-scribble",
   "displayName": "Scribble",
-  "version": "0.5.205",
+  "version": "0.6.5",
   "description": "Turn a photo of a drawing into a list and a map that Claude can build from: game levels, web pages and diagrams.",
   "author": {
     "name": "goncalo-floro",

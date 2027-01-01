@@ -1,8 +1,8 @@
 {
   "novel": {
     "repo": "goncalo-floro/easytp-novel",
-    "ref": "69310231ba553d0adcfc904bdd69c346ffbe192d",
-    "version": "0.2.0",
+    "ref": "ca8f92d56ece008de063691a253c581e1fa15829",
+    "version": "0.3.0",
     "name": {
       "pt": "Novela",
       "en": "Novel"
@@ -26,6 +26,10 @@
         "en": "The story in folders: chapters, choices and several endings"
       },
       {
+        "pt": "Começar de um esquema em papel: caixas e linhas passam a cenas e escolhas",
+        "en": "Start from a plan on paper: boxes and lines become scenes and choices"
+      },
+      {
         "pt": "Confirmar que todos os caminhos têm fim, e como se chega a cada final",
         "en": "Check that every path ends, and how to reach each ending"
       },
@@ -46,6 +50,10 @@
       "check": {
         "pt": "Dizer o que está mal, e como se chega a cada final",
         "en": "Say what is wrong, and how to reach each ending"
+      },
+      "draw": {
+        "pt": "A história de um esquema em papel, para a escreveres depois",
+        "en": "The story from a plan on paper, to write it afterwards"
       },
       "tree": {
         "pt": "Mostrar a história em pastas, com o que está trancado",
@@ -121,8 +129,8 @@
   },
   "scribble": {
     "repo": "goncalo-floro/easytp-scribble",
-    "ref": "8c0ac986d319496f9c66dc5576a39cb9d9084e6f",
-    "version": "0.5.2",
+    "ref": "b593c11a90b15cf9f1994308d2a3868f3ee02c92",
+    "version": "0.6.0",
     "name": {
       "pt": "Rabisco",
       "en": "Scribble"

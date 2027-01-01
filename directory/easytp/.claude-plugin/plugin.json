@@ -1,7 +1,7 @@
 {
   "name": "easytp",
   "displayName": "Easy Templates",
-  "version": "1.7.13705",
+  "version": "1.7.13903",
   "description": "Say what you want to make: a game, a visual novel, a website, covers or tests. Claude picks the right free tool and writes its file, and you export the whole project.",
   "author": {
     "name": "goncalo-floro",
