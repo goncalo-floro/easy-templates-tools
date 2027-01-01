@@ -1,11 +1,11 @@
 ---
 name: novel
-description: "Use when someone wants what this makes, new or changed later: Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
+description: "Use when someone wants what this makes, new or changed later: Make visual novels without coding: characters with expressions, choices, stats and several endings. For browsers, phones, Ren'Py and ink."
 ---
 
 # Novel
 
-Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink.
+Make visual novels without coding: characters with expressions, choices, stats and several endings. For browsers, phones, Ren'Py and ink.
 
 You write one short JSON file. The person opens it in the free editor at https://goncalo-floro.github.io/easytp-novel/, sees the result, changes what they like and exports the whole project. Don't write the project's code yourself: the editor makes it.
 

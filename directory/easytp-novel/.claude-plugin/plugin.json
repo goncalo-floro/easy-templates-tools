@@ -2,7 +2,7 @@
   "name": "easytp-novel",
   "displayName": "Novel",
   "version": "0.1.5",
-  "description": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink.",
+  "description": "Make visual novels without coding: characters with expressions, choices, stats and several endings. For browsers, phones, Ren'Py and ink.",
   "author": {
     "name": "goncalo-floro",
     "url": "https://github.com/goncalo-floro"

@@ -1,6 +1,6 @@
 # Novel for Claude
 
-Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink.
+Make visual novels without coding: characters with expressions, choices, stats and several endings. For browsers, phones, Ren'Py and ink.
 
 Ask Claude for it in your own words. Claude writes one short file, and you open it in the free [editor](https://goncalo-floro.github.io/easytp-novel/), where you see the result, change what you like and export the whole project. It is faster than having Claude write everything from scratch, and it uses far less of your usage.
 
