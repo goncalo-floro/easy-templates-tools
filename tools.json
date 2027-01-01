@@ -1,4 +1,66 @@
 {
+  "novel": {
+    "repo": "goncalo-floro/easytp-novel",
+    "ref": "c1031c27bb42b3e6569029774ccae78edd5c49df",
+    "version": "0.1.0",
+    "name": {
+      "pt": "Novela",
+      "en": "Novel"
+    },
+    "description": {
+      "pt": "Faz visual novels com personagens, expressões, stats, escolhas e vários finais, para o browser, o telemóvel, o Ren'Py e o ink.",
+      "en": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
+    },
+    "command": true,
+    "can": [
+      {
+        "pt": "Visual novels com personagens, expressões, cenários e falas",
+        "en": "Visual novels with characters, expressions, places and dialogue"
+      },
+      {
+        "pt": "Stats que mudam a cara das personagens e abrem caminhos",
+        "en": "Stats that change how characters look and open paths"
+      },
+      {
+        "pt": "A história em pastas: capítulos, escolhas e vários finais",
+        "en": "The story in folders: chapters, choices and several endings"
+      },
+      {
+        "pt": "Confirmar que todos os caminhos têm fim, e como se chega a cada final",
+        "en": "Check that every path ends, and how to reach each ending"
+      },
+      {
+        "pt": "Personagens e cenários desenhados, ou as tuas imagens, letras e música",
+        "en": "Drawn characters and places, or your own pictures, fonts and music"
+      },
+      {
+        "pt": "Sai para browser, telemóvel, Windows, Ren'Py e ink, e como guião",
+        "en": "Exports to browsers, phones, Windows, Ren'Py and ink, and as a script"
+      }
+    ],
+    "commands": {
+      "new": {
+        "pt": "Fazer a visual novel",
+        "en": "Make the visual novel"
+      },
+      "check": {
+        "pt": "Dizer o que está mal, e como se chega a cada final",
+        "en": "Say what is wrong, and how to reach each ending"
+      },
+      "tree": {
+        "pt": "Mostrar a história em pastas, com o que está trancado",
+        "en": "Show the story in folders, with what is locked"
+      },
+      "update": {
+        "pt": "Atualizar um projeto depois de mudares o story.js",
+        "en": "Update a project after you change its story.js"
+      },
+      "example": {
+        "pt": "Mostrar uma história inteira, para começares",
+        "en": "Print a whole story to start from"
+      }
+    }
+  },
   "platformer": {
     "repo": "goncalo-floro/easytp-platformer",
     "ref": "2da215074fdae04e3a4984979da9e677a545058a",

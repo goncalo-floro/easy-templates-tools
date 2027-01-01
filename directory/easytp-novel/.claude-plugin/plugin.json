@@ -1,0 +1,17 @@
+{
+  "name": "easytp-novel",
+  "displayName": "Novel",
+  "version": "0.1.5",
+  "description": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink.",
+  "author": {
+    "name": "goncalo-floro",
+    "url": "https://github.com/goncalo-floro"
+  },
+  "homepage": "https://github.com/goncalo-floro/easytp-novel",
+  "repository": "https://github.com/goncalo-floro/easy-templates-tools",
+  "license": "MIT",
+  "keywords": [
+    "easy-templates",
+    "novel"
+  ]
+}

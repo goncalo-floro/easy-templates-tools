@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "easytp-novel",
+      "source": "./plugins/easytp-novel",
+      "description": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
+    },
+    {
       "name": "easytp-platformer",
       "source": "./plugins/easytp-platformer",
       "description": "Make your own platform game in 2D or 3D, and export it to Godot or Pygame, or ready to play in browsers and on phones."
