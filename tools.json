@@ -1,8 +1,8 @@
 {
   "novel": {
     "repo": "goncalo-floro/easytp-novel",
-    "ref": "ca8f92d56ece008de063691a253c581e1fa15829",
-    "version": "0.3.0",
+    "ref": "a308b459271ec353d46930249ed2c6140c2b8151",
+    "version": "0.3.1",
     "name": {
       "pt": "Novela",
       "en": "Novel"
